@@ -8,11 +8,11 @@ import * as ActivityBarStates from '../src/parts/ActivityBarStates/ActivityBarSt
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleDrop } from '../src/parts/HandleDrop/HandleDrop.ts'
 
-const run = async (state: ActivityBarState, dropId = 1): Promise<ActivityBarState> => {
+const run = async (state: ActivityBarState): Promise<ActivityBarState> => {
   const { uid } = state
   ActivityBarStates.set(uid, state, state)
   const command = ActivityBarStates.wrapAsyncCommand(handleDrop)
-  await command(uid, dropId)
+  await command(uid, 1)
   return ActivityBarStates.get(uid).newState
 }
 

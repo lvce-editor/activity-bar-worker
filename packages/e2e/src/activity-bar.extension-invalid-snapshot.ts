@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'activity-bar.extension-invalid-snapshot'
 
+// Requires the integrated activity bar and extension host to register the view fixture.
 export const skip = 1
 
 export const test: Test = async ({ ActivityBar, expect, Extension, Locator }) => {

@@ -19,7 +19,7 @@ const toExtensionBaseUrl = (uri: string): string => {
   return url.href.endsWith('/') ? url.href : `${url.href}/`
 }
 
-export const name = 'activity-bar.custom-view-icon.png'
+export const name = 'z-activity-bar.custom-view-icon.png'
 
 export const test: Test = async ({ ActivityBar, expect, Extension, Locator }) => {
   const uri = import.meta.resolve('../fixtures/sample.custom-view-icon-png')

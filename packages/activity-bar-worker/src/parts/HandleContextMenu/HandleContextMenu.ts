@@ -12,13 +12,12 @@ export const handleContextMenu = async (
   targetName = '',
 ): Promise<void> => {
   const sideBarLocation = await getSideBarPosition()
-  const state = await context.updateState((state) => {
+  const { uid } = await context.updateState((state) => {
     return {
       ...state,
       sideBarLocation,
     }
   })
-  const { uid } = state
   await ContextMenu.show2(uid, MenuEntryId.ActivityBar, eventX, eventY, {
     menuId: MenuEntryId.ActivityBar,
     targetViewletId: targetName,

@@ -2,7 +2,7 @@ import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import { AriaRoles } from '@lvce-editor/constants'
 import { mergeClassNames, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { ActivityBarItem } from '../ActivityBarItem/ActivityBarItem.ts'
-import type { DropIndicator } from '../DropIndicator/DropIndicator.ts'
+import type { ActivityBarDragOptions } from '../GetActivityBarItemsVirtualDom/GetActivityBarItemsVirtualDom.ts'
 import * as ActivityBarStrings from '../ActivityBarStrings/ActivityBarStrings.ts'
 import * as AriaOrientationType from '../AriaOrientationType/AriaOrientationType.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
@@ -15,8 +15,7 @@ const className = mergeClassNames(ClassNames.Viewlet, ClassNames.ActivityBar)
 
 export const getActivityBarVirtualDom = (
   visibleItems: readonly ActivityBarItem[],
-  dragAndDropEnabled = false,
-  dropIndicator?: DropIndicator,
+  dragOptions: ActivityBarDragOptions = {},
 ): readonly VirtualDomNode[] => {
   return [
     {
@@ -36,6 +35,6 @@ export const getActivityBarVirtualDom = (
       tabIndex: TabIndex.Focusable,
       type: VirtualDomElements.Div,
     },
-    ...GetActivityBarItemsVirtualDom.getVirtualDom(visibleItems, dragAndDropEnabled, dropIndicator),
+    ...GetActivityBarItemsVirtualDom.getVirtualDom(visibleItems, dragOptions),
   ]
 }
