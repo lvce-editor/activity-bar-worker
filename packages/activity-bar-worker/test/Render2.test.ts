@@ -77,7 +77,7 @@ test('render2 queues renderer commands and returns a lightweight commit marker',
   expect(result).toEqual([['Viewlet.commitPending', uid, 17]])
 })
 
-test('render2 leaves focus context management with the renderer worker', async () => {
+test('render2 leaves focus context management with the renderer worker without queueing empty commands', async () => {
   const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 23)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const uid = 333
@@ -87,9 +87,19 @@ test('render2 leaves focus context management with the renderer worker', async (
 
   const result = await Render2.render2(uid, [DiffType.RenderFocusContext])
 
-  expect(queueCommands).toHaveBeenCalledWith(uid, [])
-  expect(result).toEqual([
-    ['Viewlet.setFocusContext', uid, WhenExpression.FocusActivityBar],
-    ['Viewlet.commitPending', uid, 23],
-  ])
+  expect(queueCommands).not.toHaveBeenCalled()
+  expect(result).toEqual([['Viewlet.setFocusContext', uid, WhenExpression.FocusActivityBar]])
+})
+
+test('render2 skips queueCommands when there are no renderer commands', async () => {
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 29)
+  RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
+  const uid = 444
+  const state: ActivityBarState = { ...createDefaultState(), uid }
+  ActivityBarStates.set(uid, state, state)
+
+  const result = await Render2.render2(uid, [])
+
+  expect(queueCommands).not.toHaveBeenCalled()
+  expect(result).toEqual([])
 })
