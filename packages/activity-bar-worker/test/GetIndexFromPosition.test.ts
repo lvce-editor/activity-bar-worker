@@ -21,24 +21,15 @@ test('getIndexFromPosition returns correct index within bounds', () => {
   expect(getIndexFromPosition(y, 200, 450, itemHeight, itemCount, height)).toBe(4)
 })
 
-test('getIndexFromPosition returns -1 when index is negative', () => {
-  const y = 100
-  const itemHeight = 50
-  const itemCount = 5
-  const height = 400
-
-  expect(getIndexFromPosition(y, 200, 99, itemHeight, itemCount, height)).toBe(-1)
-  expect(getIndexFromPosition(y, 200, 50, itemHeight, itemCount, height)).toBe(-1)
-})
-
-test('getIndexFromPosition returns -1 when index exceeds count', () => {
-  const y = 100
-  const itemHeight = 50
-  const itemCount = 3
-  const height = 400
-
-  expect(getIndexFromPosition(y, 200, 250, itemHeight, itemCount, height)).toBe(-1)
-  expect(getIndexFromPosition(y, 200, 300, itemHeight, itemCount, height)).toBe(-1)
+test.each([
+  [5, 99],
+  [5, 50],
+  [3, 250],
+  [3, 300],
+  [0, 100],
+  [0, 150],
+])('returns -1 for %i items at y=%i outside any item', (itemCount, mouseY) => {
+  expect(getIndexFromPosition(100, 200, mouseY, 50, itemCount, 400)).toBe(-1)
 })
 
 test('getIndexFromPosition handles exact boundaries', () => {
@@ -75,16 +66,6 @@ test('getIndexFromPosition handles single item', () => {
   // Bottom area is not valid for single item (treated as top item)
   expect(getIndexFromPosition(y, 200, 450, itemHeight, itemCount, height)).toBe(-1)
   expect(getIndexFromPosition(y, 200, 499, itemHeight, itemCount, height)).toBe(-1)
-})
-
-test('getIndexFromPosition handles empty count', () => {
-  const y = 100
-  const itemHeight = 50
-  const itemCount = 0
-  const height = 400
-
-  expect(getIndexFromPosition(y, 200, 100, itemHeight, itemCount, height)).toBe(-1)
-  expect(getIndexFromPosition(y, 200, 150, itemHeight, itemCount, height)).toBe(-1)
 })
 
 test('getIndexFromPosition handles fractional calculations', () => {

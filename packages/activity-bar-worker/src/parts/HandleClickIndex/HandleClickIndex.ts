@@ -6,10 +6,7 @@ import * as HandleClickOther from '../HandleClickOther/HandleClickOther.ts'
 import * as HandleClickSettings from '../HandleClickSettings/HandleClickSettings.ts'
 
 export const handleClickIndex = async (state: ActivityBarState, button: number, index: number, x: number, y: number): Promise<ActivityBarState> => {
-  if (button !== MouseEventType.LeftClick) {
-    return state
-  }
-  if (index === -1) {
+  if (index === -1 || button !== MouseEventType.LeftClick) {
     return state
   }
   const { filteredItems, focused } = state

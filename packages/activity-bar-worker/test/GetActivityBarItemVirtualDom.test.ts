@@ -65,12 +65,12 @@ test('getActivityBarItemVirtualDom renders drop indicator classes only for the m
     title: 'Search',
   }
 
-  const before = getActivityBarItemVirtualDom(item, true, { id: 'Search', position: 'before' })[0]
+  const before = getActivityBarItemVirtualDom(item, { draggable: true, dropIndicator: { id: 'Search', position: 'before' } })[0]
   expect(before).toMatchObject({ className: expect.stringContaining('ActivityBarItemDropBefore'), draggable: true })
   expect(before).not.toHaveProperty('style')
-  const after = getActivityBarItemVirtualDom(item, true, { id: 'Search', position: 'after' })[0]
+  const after = getActivityBarItemVirtualDom(item, { draggable: true, dropIndicator: { id: 'Search', position: 'after' } })[0]
   expect(after.className).toContain('ActivityBarItemDropAfter')
-  const unmatched = getActivityBarItemVirtualDom(item, false, { id: 'Explorer', position: 'after' })[0]
+  const unmatched = getActivityBarItemVirtualDom(item, { draggable: false, dropIndicator: { id: 'Explorer', position: 'after' } })[0]
   expect(unmatched.className).not.toContain('ActivityBarItemDrop')
   expect(unmatched).not.toHaveProperty('style')
 })

@@ -34,7 +34,7 @@ export const getMenuEntriesActivityBar = (state: ActivityBarState, targetViewlet
           },
         ]
       : []),
-    ...(!aiNativeLayout || entries.length > 0 || hasMoveToEntry ? [MenuEntrySeparator.menuEntrySeparator] : []),
+    ...(!aiNativeLayout || hasMoveToEntry || entries.length > 0 ? [MenuEntrySeparator.menuEntrySeparator] : []),
     menuEntryMoveSideBar(sideBarLocation),
     {
       command: 'Layout.hideActivityBar',

@@ -20,7 +20,15 @@ const getDropIndicatorClassName = (dropIndicator: DropIndicator | undefined, id:
   return dropIndicator.position === 'before' ? ClassNames.ActivityBarItemDropBefore : ClassNames.ActivityBarItemDropAfter
 }
 
-export const getActivityBarItemVirtualDom = (item: ActivityBarItem, draggable = false, dropIndicator?: DropIndicator): readonly VirtualDomNode[] => {
+interface ItemDragOptions {
+  readonly draggable?: boolean
+  readonly dropIndicator?: DropIndicator | undefined
+}
+
+export const getActivityBarItemVirtualDom = (
+  item: ActivityBarItem,
+  { draggable = false, dropIndicator }: ItemDragOptions = {},
+): readonly VirtualDomNode[] => {
   const { badgeText, flags, icon, id, title } = item
   const ariaHasPopup = getActivityBarItemHasPopup(item) || undefined
   const isTab = flags & ActivityBarItemFlags.Tab

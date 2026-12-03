@@ -6,17 +6,11 @@ import * as ActivityBarStates from '../src/parts/ActivityBarStates/ActivityBarSt
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleContextMenu } from '../src/parts/HandleContextMenu/HandleContextMenu.ts'
 
-const runHandleContextMenu = async (
-  state: ActivityBarState,
-  button: number,
-  eventX: number,
-  eventY: number,
-  targetName = '',
-): Promise<ActivityBarState> => {
+const runHandleContextMenu = async (state: ActivityBarState, eventX: number, eventY: number, targetName = ''): Promise<ActivityBarState> => {
   const { uid } = state
   ActivityBarStates.set(uid, state, state)
   const command = ActivityBarStates.wrapAsyncCommand(handleContextMenu)
-  await command(uid, button, eventX, eventY, targetName)
+  await command(uid, 2, eventX, eventY, targetName)
   return ActivityBarStates.get(uid).newState
 }
 
@@ -29,7 +23,7 @@ test('handleContextMenu calls ContextMenu.show with correct parameters', async (
   })
   const state: ActivityBarState = createDefaultState()
 
-  await runHandleContextMenu(state, 2, 100, 200)
+  await runHandleContextMenu(state, 100, 200)
 
   expect(mockRpc.invocations).toEqual([
     ['Layout.getSideBarPosition'],
@@ -46,7 +40,7 @@ test('handleContextMenu passes the clicked activity item to the menu', async () 
   })
   const state: ActivityBarState = createDefaultState()
 
-  await runHandleContextMenu(state, 2, 100, 200, 'Explorer')
+  await runHandleContextMenu(state, 100, 200, 'Explorer')
 
   expect(mockRpc.invocations.at(-1)).toEqual([
     'ContextMenu.show2',
@@ -70,7 +64,7 @@ test('handleContextMenu updates the side bar location before showing the menu', 
     },
   })
 
-  const result = await runHandleContextMenu(state, 2, 100, 200)
+  const result = await runHandleContextMenu(state, 100, 200)
 
   expect(result).toEqual({
     ...state,
@@ -91,7 +85,7 @@ test('handleContextMenu calls ContextMenu.show with right button', async () => {
   })
   const state: ActivityBarState = createDefaultState()
 
-  await runHandleContextMenu(state, 2, 50, 75)
+  await runHandleContextMenu(state, 50, 75)
 
   expect(mockRpc.invocations).toEqual([
     ['Layout.getSideBarPosition'],
@@ -108,8 +102,8 @@ test('handleContextMenu handles different coordinates', async () => {
   })
   const state: ActivityBarState = createDefaultState()
 
-  await runHandleContextMenu(state, 2, 0, 0)
-  await runHandleContextMenu(state, 2, 500, 1000)
+  await runHandleContextMenu(state, 0, 0)
+  await runHandleContextMenu(state, 500, 1000)
 
   expect(mockRpc.invocations).toEqual([
     ['Layout.getSideBarPosition'],

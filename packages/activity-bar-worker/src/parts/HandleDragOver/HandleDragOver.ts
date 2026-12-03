@@ -16,10 +16,7 @@ const getDropIndicator = (state: ActivityBarState, clientY: number): ActivityBar
     if (clientY < itemY || clientY >= itemY + itemHeight) {
       continue
     }
-    if (!isMovableActivityBarItem(item)) {
-      return undefined
-    }
-    if (item.id === draggedItemId) {
+    if (!isMovableActivityBarItem(item) || item.id === draggedItemId) {
       return undefined
     }
     const position = clientY < itemY + itemHeight / 2 ? 'before' : 'after'
