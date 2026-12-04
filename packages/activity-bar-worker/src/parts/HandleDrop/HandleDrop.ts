@@ -31,7 +31,7 @@ export const handleDrop = async (context: AsyncCommandContext<ActivityBarState>,
     return
   }
   const isElectron = platform === PlatformType.Electron
-  const result = await DragAndDropWorker.invoke('DragAndDrop.getDroppedItemsByDropId', dropId, isElectron)
+  const result = await DragAndDropWorker.getDroppedItemsByDropId(dropId, isElectron)
   const values = Array.isArray(result?.strings) ? result.strings : []
   if (values.length !== 1 || ActivityBarDragData.getId(dragAndDropMimeType, values[0]) !== draggedItemId) {
     await context.updateState(() => clearState)

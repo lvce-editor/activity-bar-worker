@@ -4,7 +4,8 @@ import { getBadgeText } from '../GetBadgeText/GetBadgeText.ts'
 
 export const updateItemsWithBadgeCount = async (items: readonly ActivityBarItem[]): Promise<readonly ActivityBarItem[]> => {
   try {
-    const badgeCounts = await RendererWorker.invoke('Layout.getBadgeCounts')
+    // The renderer sends a record keyed by item ID.
+    const badgeCounts = (await RendererWorker.getBadgeCounts()) as unknown as Readonly<Record<string, number>>
     const newItems = items.map((item) => {
       const badgeCount = badgeCounts[item.id] || 0
       const badgeText = getBadgeText(badgeCount)
