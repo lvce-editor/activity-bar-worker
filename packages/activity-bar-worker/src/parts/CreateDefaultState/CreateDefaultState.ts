@@ -1,4 +1,5 @@
 import type { ActivityBarState } from '../ActivityBarState/ActivityBarState.ts'
+import * as UpdateState from '../UpdateState/UpdateState.ts'
 
 export const createDefaultState = (): ActivityBarState => ({
   accountEnabled: true,
@@ -26,7 +27,7 @@ export const createDefaultState = (): ActivityBarState => ({
   sideBarVisible: false,
   uid: 0,
   updateProgress: 0,
-  updateState: '',
+  updateState: UpdateState.None,
   userLoginProvider: '',
   userLoginState: 'logged out',
   userName: '',

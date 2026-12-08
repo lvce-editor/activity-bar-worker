@@ -9,6 +9,7 @@ import { diff2 } from '../src/parts/Diff2/Diff2.ts'
 import { loadContent } from '../src/parts/LoadContent/LoadContent.ts'
 import { render2 } from '../src/parts/Render2/Render2.ts'
 import { reset } from '../src/parts/Reset/Reset.ts'
+import * as UpdateState from '../src/parts/UpdateState/UpdateState.ts'
 
 test('default-to-default reset produces no renderer command', async () => {
   const uid = 1
@@ -180,7 +181,7 @@ test('reset reloads badges and clears update presentation', async () => {
 
   expect(mockRpc.invocations).toContainEqual(['Layout.getBadgeCounts'])
   expect(result.updateProgress).toBe(0)
-  expect(result.updateState).toBe('')
+  expect(result.updateState).toBe(UpdateState.None)
   expect(result.activityBarItems.find((item) => item.id === 'Source Control')?.badgeText).toBe('5')
   const settings = result.activityBarItems.find((item) => item.id === 'Settings')
   expect(settings?.badgeIcon).toBe('')

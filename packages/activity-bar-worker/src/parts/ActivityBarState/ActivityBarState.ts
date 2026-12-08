@@ -22,13 +22,13 @@ export interface ActivityBarState {
   readonly numberOfVisibleItems: number
   readonly platform: number
   readonly productName: string
-  readonly scrollBarHeight: any
+  readonly scrollBarHeight: number
   readonly selectedIndex: number
   readonly sideBarLocation: number
   readonly sideBarVisible: boolean
   readonly uid: number
   readonly updateProgress: number
-  readonly updateState: any
+  readonly updateState: number
   readonly userLoginProvider: string
   readonly userLoginState: UserLoginState
   readonly userName: string
