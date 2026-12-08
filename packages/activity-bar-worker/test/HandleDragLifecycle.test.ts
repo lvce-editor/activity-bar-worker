@@ -1,6 +1,7 @@
 import { expect, test } from '@jest/globals'
 import * as ActivityBarItemFlags from '../src/parts/ActivityBarItemFlags/ActivityBarItemFlags.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
+import * as DropIndicatorPosition from '../src/parts/DropIndicatorPosition/DropIndicatorPosition.ts'
 import { handleDragEnd } from '../src/parts/HandleDragEnd/HandleDragEnd.ts'
 import { handleDragLeave } from '../src/parts/HandleDragLeave/HandleDragLeave.ts'
 import { handleDragStart } from '../src/parts/HandleDragStart/HandleDragStart.ts'
@@ -26,7 +27,11 @@ test('drag start ignores disabled settings and invalid items', () => {
 
 test('drag end and leave clear their transient state', () => {
   const emptyState = createDefaultState()
-  const state = { ...createDefaultState(), draggedItemId: 'Explorer', dropIndicator: { id: 'Search', position: 'before' as const } }
+  const state = {
+    ...createDefaultState(),
+    draggedItemId: 'Explorer',
+    dropIndicator: { id: 'Search', position: DropIndicatorPosition.Before as DropIndicatorPosition.Position },
+  }
 
   expect(handleDragEnd(state)).toEqual({ ...createDefaultState(), draggedItemId: undefined, dropIndicator: undefined })
   expect(handleDragLeave(state)).toEqual({ ...createDefaultState(), draggedItemId: 'Explorer', dropIndicator: undefined })

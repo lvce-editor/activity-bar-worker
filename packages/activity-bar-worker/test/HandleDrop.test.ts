@@ -6,6 +6,7 @@ import * as ActivityBarDragData from '../src/parts/ActivityBarDragData/ActivityB
 import * as ActivityBarItemFlags from '../src/parts/ActivityBarItemFlags/ActivityBarItemFlags.ts'
 import * as ActivityBarStates from '../src/parts/ActivityBarStates/ActivityBarStates.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
+import * as DropIndicatorPosition from '../src/parts/DropIndicatorPosition/DropIndicatorPosition.ts'
 import { handleDrop } from '../src/parts/HandleDrop/HandleDrop.ts'
 
 const run = async (state: ActivityBarState): Promise<ActivityBarState> => {
@@ -35,7 +36,7 @@ test('ignores an unrelated drop', async () => {
     activityBarItems: [item('Explorer'), item('Search')],
     dragAndDropEnabled: true,
     draggedItemId: 'Explorer',
-    dropIndicator: { id: 'Search', position: 'after' as const },
+    dropIndicator: { id: 'Search', position: DropIndicatorPosition.After as DropIndicatorPosition.Position },
   }
   const { activityBarItems } = state
 
@@ -55,7 +56,7 @@ test('ignores a drop with no retained strings', async () => {
     activityBarItems: items,
     dragAndDropEnabled: true,
     draggedItemId: 'Explorer',
-    dropIndicator: { id: 'Search', position: 'after' as const },
+    dropIndicator: { id: 'Search', position: DropIndicatorPosition.After as DropIndicatorPosition.Position },
   }
 
   await expect(run(state)).resolves.toMatchObject({ activityBarItems: items })
@@ -78,7 +79,7 @@ test('reorders an activity bar item and clears transient state', async () => {
     activityBarItems: items,
     dragAndDropEnabled: true,
     draggedItemId: 'Explorer',
-    dropIndicator: { id: 'Source Control', position: 'after' as const },
+    dropIndicator: { id: 'Source Control', position: DropIndicatorPosition.After as DropIndicatorPosition.Position },
     filteredItems: items,
     focused: true,
     focusedIndex: 0,
@@ -107,7 +108,7 @@ test('keeps selection and focus indexes when they have no matching item', async 
     activityBarItems: items,
     dragAndDropEnabled: true,
     draggedItemId: 'Explorer',
-    dropIndicator: { id: 'Source Control', position: 'after' as const },
+    dropIndicator: { id: 'Source Control', position: DropIndicatorPosition.After as DropIndicatorPosition.Position },
     filteredItems: items,
     focusedIndex: -1,
     selectedIndex: -1,
@@ -133,7 +134,7 @@ test('validates drops using the configured type', async () => {
     dragAndDropEnabled: true,
     dragAndDropMimeType: 'application/x-custom-activity-bar-item',
     draggedItemId: 'Explorer',
-    dropIndicator: { id: 'Search', position: 'after' as const },
+    dropIndicator: { id: 'Search', position: DropIndicatorPosition.After as DropIndicatorPosition.Position },
   }
 
   await expect(run(state)).resolves.toMatchObject({ activityBarItems: [items[1], items[0]] })

@@ -1,6 +1,7 @@
 import { expect, test } from '@jest/globals'
 import type { ActivityBarItem } from '../src/parts/ActivityBarItem/ActivityBarItem.ts'
 import * as ActivityBarItemFlags from '../src/parts/ActivityBarItemFlags/ActivityBarItemFlags.ts'
+import * as DropIndicatorPosition from '../src/parts/DropIndicatorPosition/DropIndicatorPosition.ts'
 import { getActivityBarItemVirtualDom } from '../src/parts/GetActivityBarItemVirtualDom/GetActivityBarItemVirtualDom.ts'
 import { getActivityBarItemWithBadgeDom } from '../src/parts/GetActivityBarItemWithBadgeDom/GetActivityBarItemWithBadgeDom.ts'
 
@@ -65,12 +66,21 @@ test('getActivityBarItemVirtualDom renders drop indicator classes only for the m
     title: 'Search',
   }
 
-  const before = getActivityBarItemVirtualDom(item, { draggable: true, dropIndicator: { id: 'Search', position: 'before' } })[0]
+  const before = getActivityBarItemVirtualDom(item, {
+    draggable: true,
+    dropIndicator: { id: 'Search', position: DropIndicatorPosition.Before as DropIndicatorPosition.Position },
+  })[0]
   expect(before).toMatchObject({ className: expect.stringContaining('ActivityBarItemDropBefore'), draggable: true })
   expect(before).not.toHaveProperty('style')
-  const after = getActivityBarItemVirtualDom(item, { draggable: true, dropIndicator: { id: 'Search', position: 'after' } })[0]
+  const after = getActivityBarItemVirtualDom(item, {
+    draggable: true,
+    dropIndicator: { id: 'Search', position: DropIndicatorPosition.After as DropIndicatorPosition.Position },
+  })[0]
   expect(after.className).toContain('ActivityBarItemDropAfter')
-  const unmatched = getActivityBarItemVirtualDom(item, { draggable: false, dropIndicator: { id: 'Explorer', position: 'after' } })[0]
+  const unmatched = getActivityBarItemVirtualDom(item, {
+    draggable: false,
+    dropIndicator: { id: 'Explorer', position: DropIndicatorPosition.After as DropIndicatorPosition.Position },
+  })[0]
   expect(unmatched.className).not.toContain('ActivityBarItemDrop')
   expect(unmatched).not.toHaveProperty('style')
 })

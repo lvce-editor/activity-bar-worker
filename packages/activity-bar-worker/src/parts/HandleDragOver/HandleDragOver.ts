@@ -1,5 +1,6 @@
 import type { ActivityBarItem } from '../ActivityBarItem/ActivityBarItem.ts'
 import type { ActivityBarState } from '../ActivityBarState/ActivityBarState.ts'
+import * as DropIndicatorPosition from '../DropIndicatorPosition/DropIndicatorPosition.ts'
 import { isMovableActivityBarItem } from '../IsMovableActivityBarItem/IsMovableActivityBarItem.ts'
 
 const isBottomItem = (item: ActivityBarItem): boolean => item.id === 'Account' || item.id === 'Settings'
@@ -19,9 +20,12 @@ const getDropIndicator = (state: ActivityBarState, clientY: number): ActivityBar
     if (!isMovableActivityBarItem(item) || item.id === draggedItemId) {
       return undefined
     }
-    const position = clientY < itemY + itemHeight / 2 ? 'before' : 'after'
+    const position = clientY < itemY + itemHeight / 2 ? DropIndicatorPosition.Before : DropIndicatorPosition.After
     const sourceIndex = topItems.findIndex((candidate) => candidate.id === draggedItemId)
-    if ((position === 'before' && sourceIndex === index - 1) || (position === 'after' && sourceIndex === index + 1)) {
+    if (
+      (position === DropIndicatorPosition.Before && sourceIndex === index - 1) ||
+      (position === DropIndicatorPosition.After && sourceIndex === index + 1)
+    ) {
       return undefined
     }
     return { id: item.id, position }

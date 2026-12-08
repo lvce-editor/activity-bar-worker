@@ -5,6 +5,7 @@ import type { DropIndicator } from '../DropIndicator/DropIndicator.ts'
 import * as ActivityBarItemFlags from '../ActivityBarItemFlags/ActivityBarItemFlags.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
+import * as DropIndicatorPosition from '../DropIndicatorPosition/DropIndicatorPosition.ts'
 import { getActivityBarItemHasPopup } from '../GetActivityBarItemHasPopup/GetActivityBarItemHasPopup.ts'
 import { getActivityBarItemInProgressDom } from '../GetActivityBarItemInProgressDom/GetActivityBarItemInProgressDom.ts'
 import { getActivityBarItemWithBadgeDom } from '../GetActivityBarItemWithBadgeDom/GetActivityBarItemWithBadgeDom.ts'
@@ -17,7 +18,7 @@ const getDropIndicatorClassName = (dropIndicator: DropIndicator | undefined, id:
   if (!dropIndicator || dropIndicator.id !== id) {
     return ''
   }
-  return dropIndicator.position === 'before' ? ClassNames.ActivityBarItemDropBefore : ClassNames.ActivityBarItemDropAfter
+  return dropIndicator.position === DropIndicatorPosition.Before ? ClassNames.ActivityBarItemDropBefore : ClassNames.ActivityBarItemDropAfter
 }
 
 interface ItemDragOptions {
