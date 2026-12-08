@@ -1,6 +1,7 @@
 import { expect, test } from '@jest/globals'
 import * as ActivityBarItemFlags from '../src/parts/ActivityBarItemFlags/ActivityBarItemFlags.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
+import * as DropIndicatorPosition from '../src/parts/DropIndicatorPosition/DropIndicatorPosition.ts'
 import { handleDragOver } from '../src/parts/HandleDragOver/HandleDragOver.ts'
 
 const createItem = (id: string, flags = ActivityBarItemFlags.Tab | ActivityBarItemFlags.Enabled): any => ({ flags, id })
@@ -16,7 +17,10 @@ test('shows an insertion indicator for a valid target', () => {
     itemHeight: 48,
   }
 
-  expect(handleDragOver(state, 100).dropIndicator).toEqual({ id: 'Source Control', position: 'before' })
+  expect(handleDragOver(state, 100).dropIndicator).toEqual({
+    id: 'Source Control',
+    position: DropIndicatorPosition.Before as DropIndicatorPosition.Position,
+  })
 })
 
 test('clears the indicator for self and adjacent drops', () => {
@@ -76,7 +80,7 @@ test('clears an existing indicator when the pointer leaves the bar', () => {
     activityBarItems: items,
     dragAndDropEnabled: true,
     draggedItemId: 'Explorer',
-    dropIndicator: { id: 'Search', position: 'before' as const },
+    dropIndicator: { id: 'Search', position: DropIndicatorPosition.Before as DropIndicatorPosition.Position },
     filteredItems: items,
     itemHeight: 48,
   }

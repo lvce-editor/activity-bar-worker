@@ -1,6 +1,7 @@
 import { expect, test } from '@jest/globals'
 import type { ActivityBarItem } from '../src/parts/ActivityBarItem/ActivityBarItem.ts'
 import * as ActivityBarItemFlags from '../src/parts/ActivityBarItemFlags/ActivityBarItemFlags.ts'
+import * as DropIndicatorPosition from '../src/parts/DropIndicatorPosition/DropIndicatorPosition.ts'
 import { reorderActivityBarItems } from '../src/parts/ReorderActivityBarItems/ReorderActivityBarItems.ts'
 
 const item = (id: string, flags = ActivityBarItemFlags.Tab): ActivityBarItem => ({ flags, id }) as ActivityBarItem
@@ -8,7 +9,7 @@ const item = (id: string, flags = ActivityBarItemFlags.Tab): ActivityBarItem => 
 test('reorders an item before another item', () => {
   const items = [item('Explorer'), item('Search'), item('SourceControl')]
 
-  expect(reorderActivityBarItems(items, 'SourceControl', 'Explorer', 'before').map((entry) => entry.id)).toEqual([
+  expect(reorderActivityBarItems(items, 'SourceControl', 'Explorer', DropIndicatorPosition.Before).map((entry) => entry.id)).toEqual([
     'SourceControl',
     'Explorer',
     'Search',
@@ -18,7 +19,7 @@ test('reorders an item before another item', () => {
 test('reorders an item after another item', () => {
   const items = [item('Explorer'), item('Search'), item('SourceControl')]
 
-  expect(reorderActivityBarItems(items, 'Explorer', 'SourceControl', 'after').map((entry) => entry.id)).toEqual([
+  expect(reorderActivityBarItems(items, 'Explorer', 'SourceControl', DropIndicatorPosition.After).map((entry) => entry.id)).toEqual([
     'Search',
     'SourceControl',
     'Explorer',
@@ -28,6 +29,6 @@ test('reorders an item after another item', () => {
 test('does not reorder bottom or synthetic items', () => {
   const items = [item('Explorer'), item('Additional Views'), item('Settings', ActivityBarItemFlags.Button)]
 
-  expect(reorderActivityBarItems(items, 'Explorer', 'Additional Views', 'after')).toBe(items)
-  expect(reorderActivityBarItems(items, 'Settings', 'Explorer', 'before')).toBe(items)
+  expect(reorderActivityBarItems(items, 'Explorer', 'Additional Views', DropIndicatorPosition.After)).toBe(items)
+  expect(reorderActivityBarItems(items, 'Settings', 'Explorer', DropIndicatorPosition.Before)).toBe(items)
 })
