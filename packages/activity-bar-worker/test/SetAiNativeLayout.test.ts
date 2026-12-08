@@ -3,6 +3,7 @@ import type { ActivityBarItem } from '../src/parts/ActivityBarItem/ActivityBarIt
 import type { ActivityBarState } from '../src/parts/ActivityBarState/ActivityBarState.ts'
 import * as ActivityBarItemFlags from '../src/parts/ActivityBarItemFlags/ActivityBarItemFlags.ts'
 import { setAiNativeLayout } from '../src/parts/SetAiNativeLayout/SetAiNativeLayout.ts'
+import * as UpdateState from '../src/parts/UpdateState/UpdateState.ts'
 
 const makeItem = (id: string): ActivityBarItem => ({
   badgeIcon: '',
@@ -46,7 +47,7 @@ const createState = (): ActivityBarState => {
     sideBarVisible: true,
     uid: 1,
     updateProgress: 0,
-    updateState: '',
+    updateState: UpdateState.None,
     userLoginProvider: '',
     userLoginState: 'logged out',
     userName: '',

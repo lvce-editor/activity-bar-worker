@@ -1,5 +1,6 @@
 import type { ActivityBarState } from '../ActivityBarState/ActivityBarState.ts'
 import * as ActivityBarStates from '../ActivityBarStates/ActivityBarStates.ts'
+import * as UpdateState from '../UpdateState/UpdateState.ts'
 
 // TODO parentUid might ot be needed
 export const create = (
@@ -39,7 +40,7 @@ export const create = (
     sideBarVisible: false,
     uid: id,
     updateProgress: 0,
-    updateState: '',
+    updateState: UpdateState.None,
     userLoginProvider: '',
     userLoginState: 'logged out',
     userName: '',
