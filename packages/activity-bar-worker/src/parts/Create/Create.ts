@@ -15,7 +15,7 @@ export const create = (
   platform: number = 0,
 ): any => {
   const state: ActivityBarState = {
-    accountEnabled: true,
+    accountEnabled: false,
     activityBarItems: [],
     aiNativeLayout: false,
     currentViewletId: '',

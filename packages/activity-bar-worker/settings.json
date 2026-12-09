@@ -5,7 +5,7 @@
     "heading": "Account",
     "id": "activityBar.accountEnabled",
     "type": "boolean",
-    "value": true
+    "value": false
   },
   {
     "category": "workbench",
