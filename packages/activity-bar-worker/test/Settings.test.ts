@@ -1,7 +1,7 @@
 import { expect, test } from '@jest/globals'
 import { readFile } from 'node:fs/promises'
 
-test('contributes the account setting', async () => {
+test('contributes the account setting disabled by default', async () => {
   const settingsUrl = new URL('../settings.json', import.meta.url)
   const settings = JSON.parse(await readFile(settingsUrl, 'utf8'))
 
@@ -9,7 +9,7 @@ test('contributes the account setting', async () => {
     expect.objectContaining({
       id: 'activityBar.accountEnabled',
       type: 'boolean',
-      value: true,
+      value: false,
     }),
   )
 })

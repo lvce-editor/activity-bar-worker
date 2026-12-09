@@ -2,7 +2,7 @@ import type { ActivityBarState } from '../ActivityBarState/ActivityBarState.ts'
 import * as UpdateState from '../UpdateState/UpdateState.ts'
 
 export const createDefaultState = (): ActivityBarState => ({
-  accountEnabled: true,
+  accountEnabled: false,
   activityBarItems: [],
   aiNativeLayout: false,
   currentViewletId: '',
