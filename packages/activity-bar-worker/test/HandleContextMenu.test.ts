@@ -1,10 +1,14 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { MenuEntryId } from '@lvce-editor/constants'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { ActivityBarState } from '../src/parts/ActivityBarState/ActivityBarState.ts'
 import * as ActivityBarStates from '../src/parts/ActivityBarStates/ActivityBarStates.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleContextMenu } from '../src/parts/HandleContextMenu/HandleContextMenu.ts'
+
+beforeEach(() => {
+  ActivityBarStates.clear()
+})
 
 const runHandleContextMenu = async (state: ActivityBarState, eventX: number, eventY: number, targetName = ''): Promise<ActivityBarState> => {
   const { uid } = state

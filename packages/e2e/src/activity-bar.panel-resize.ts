@@ -7,6 +7,7 @@ export const test: Test = async ({ Command, expect, Locator }) => {
   const search = Locator('.ActivityBarItem[title="Search"]')
 
   await Command.execute('Layout.handleResize', 800, 720)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Layout.showPanel', 'Problems')
   await Command.execute('Layout.handleSashPointerDown', 'Panel')
   await Command.execute('Layout.handleSashPointerMove', 0, 180)

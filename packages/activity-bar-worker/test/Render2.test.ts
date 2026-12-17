@@ -1,4 +1,4 @@
-import { expect, jest, test } from '@jest/globals'
+import { beforeEach, expect, jest, test } from '@jest/globals'
 import { WhenExpression } from '@lvce-editor/constants'
 import { createMockRpc } from '@lvce-editor/rpc'
 import { RendererProcess } from '@lvce-editor/rpc-registry'
@@ -8,6 +8,10 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import * as DiffType from '../src/parts/DiffType/DiffType.ts'
 import * as FocusId from '../src/parts/FocusId/FocusId.ts'
 import * as Render2 from '../src/parts/Render2/Render2.ts'
+
+beforeEach(() => {
+  ActivityBarStates.clear()
+})
 
 test('render2 updates states in registry and returns commands', async () => {
   const uid = 123

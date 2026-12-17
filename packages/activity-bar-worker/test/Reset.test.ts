@@ -1,4 +1,4 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { ExtensionManagementWorker, RendererWorker } from '@lvce-editor/rpc-registry'
 import type { ActivityBarState } from '../src/parts/ActivityBarState/ActivityBarState.ts'
 import * as ActivityBarItemFlags from '../src/parts/ActivityBarItemFlags/ActivityBarItemFlags.ts'
@@ -10,6 +10,10 @@ import { loadContent } from '../src/parts/LoadContent/LoadContent.ts'
 import { render2 } from '../src/parts/Render2/Render2.ts'
 import { reset } from '../src/parts/Reset/Reset.ts'
 import * as UpdateState from '../src/parts/UpdateState/UpdateState.ts'
+
+beforeEach(() => {
+  ActivityBarStates.clear()
+})
 
 test('default-to-default reset produces no renderer command', async () => {
   const uid = 1

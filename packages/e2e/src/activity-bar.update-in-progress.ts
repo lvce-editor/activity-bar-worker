@@ -9,6 +9,7 @@ export const test: Test = async ({ ActivityBar, Command, expect, Locator }) => {
   await expect(activityBar).toBeVisible()
 
   // act
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ActivityBar.handleUpdateStateChange', {
     progress: 0,
     state: 1,

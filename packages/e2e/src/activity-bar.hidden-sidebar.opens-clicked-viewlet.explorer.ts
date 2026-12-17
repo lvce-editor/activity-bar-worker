@@ -9,6 +9,7 @@ export const test: Test = async ({ Command, expect, Locator }) => {
   const sideBar = Locator('.SideBar')
   const sideBarHeaderTitle = Locator('.SideBarTitleAreaTitle')
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Layout.hideSideBar')
   await expect(sideBar).toBeHidden()
 
@@ -16,6 +17,7 @@ export const test: Test = async ({ Command, expect, Locator }) => {
   await expect(sideBar).toBeVisible()
   await expect(sideBarHeaderTitle).toHaveText('Explorer')
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Layout.hideSideBar')
   await expect(sideBar).toBeHidden()
 

@@ -9,6 +9,7 @@ export const test: Test = async ({ Command, ComponentState, expect, KeyBoard, Lo
     await Command.execute('Viewlet.focusSelector', uid, '#ActivityBar')
     await expect(activityBar).toBeFocused()
     await Command.execute('ActivityBar.handleFocus')
+    // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
     await Command.execute('ActivityBar.focus')
   }
 

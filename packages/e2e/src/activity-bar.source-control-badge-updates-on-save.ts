@@ -5,19 +5,20 @@ const trailingSlashPattern = /\/$/
 export const name = 'activity-bar.source-control-badge-updates-on-save'
 
 export const test: Test = async ({ ActivityBar, Command, Editor, expect, Extension, FileSystem, Locator, Main, SourceControl, Workspace }) => {
+  const extensionUri = new URL('../fixtures/sample.source-control-save-badge', import.meta.url).href.replace(trailingSlashPattern, '')
+  await Extension.addWebExtension(extensionUri)
   const tmpDir = await FileSystem.getTmpDir()
   const uri = `${tmpDir}/settings.json`
   await FileSystem.writeFile(uri, '{}')
   await Workspace.setUri(tmpDir)
 
-  const extensionUri = new URL('../fixtures/sample.source-control-save-badge', import.meta.url).href.replace(trailingSlashPattern, '')
-  await Extension.addWebExtension(extensionUri)
   await Extension.enableWorkspace('sample.source-control-save-badge')
   await ActivityBar.handleExtensionsChanged()
   const activationResult = await Command.execute('ExtensionManagement.activateByEvent', 'onSourceControl:memfs', '', 0)
   if (activationResult.error) {
     throw activationResult.error
   }
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Layout.handleExtensionsChanged')
   await SourceControl.show()
 
