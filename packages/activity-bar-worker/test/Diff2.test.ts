@@ -1,7 +1,11 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import * as ActivityBarStates from '../src/parts/ActivityBarStates/ActivityBarStates.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as Diff2 from '../src/parts/Diff2/Diff2.ts'
+
+beforeEach(() => {
+  ActivityBarStates.clear()
+})
 
 test('diff2 returns RenderCss when oldState and newState are identical', () => {
   const uid = 1

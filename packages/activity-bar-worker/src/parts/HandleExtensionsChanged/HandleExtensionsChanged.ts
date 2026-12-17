@@ -17,6 +17,7 @@ export const handleExtensionsChanged = async (state: ActivityBarState): Promise<
   const activityBarItems = await updateItemsWithBadgeCount(itemsWithSelected)
   const filteredItems = getFilteredActivityBarItems(activityBarItems, height, itemHeight, aiNativeLayout)
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- runs via wrapCommand (or from HandleClickIndex); moving to wrapAsyncCommand getState/updateState is a broader refactor
     ...state,
     activityBarItems,
     filteredItems,

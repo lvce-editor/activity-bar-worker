@@ -46,4 +46,6 @@ export const test: Test = async ({ Command, DragAndDrop, expect, Locator }) => {
   await Command.execute('ActivityBar.handleDragOver', 500)
   await expect(indicator).toHaveCount(0)
   await Command.execute('ActivityBar.handleDragEnd')
+  await expect(indicator).toHaveCount(0)
+  await expect(thirdActivityBarItem).toHaveAttribute('title', 'Explorer')
 }

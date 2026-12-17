@@ -1,4 +1,4 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { PlatformType } from '@lvce-editor/constants'
 import { DragAndDropWorker } from '@lvce-editor/rpc-registry'
 import type { ActivityBarState } from '../src/parts/ActivityBarState/ActivityBarState.ts'
@@ -8,6 +8,10 @@ import * as ActivityBarStates from '../src/parts/ActivityBarStates/ActivityBarSt
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as DropIndicatorPosition from '../src/parts/DropIndicatorPosition/DropIndicatorPosition.ts'
 import { handleDrop } from '../src/parts/HandleDrop/HandleDrop.ts'
+
+beforeEach(() => {
+  ActivityBarStates.clear()
+})
 
 const run = async (state: ActivityBarState): Promise<ActivityBarState> => {
   const { uid } = state

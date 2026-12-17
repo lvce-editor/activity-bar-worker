@@ -17,6 +17,7 @@ export const test: Test = async ({ ActivityBar, ContextMenu, expect, Locator }) 
   await ContextMenu.selectItem(`Explorer`)
 
   // assert
+  await expect(menuItem).toHaveCount(0)
   // TODO
   // await expect(explorer).toHaveCount(0)
 }

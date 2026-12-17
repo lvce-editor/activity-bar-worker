@@ -31,6 +31,7 @@ export const handleSideBarStateChange = async (state: ActivityBarState, id?: str
     const itemsCleared = markActiveViews(activityBarItems.map(clearFocus), withoutCurrentSideBarView)
     const filteredItems = getFilteredActivityBarItems(itemsCleared, height, itemHeight, aiNativeLayout)
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- runs via wrapCommand (or from HandleClickIndex); moving to wrapAsyncCommand getState/updateState is a broader refactor
       ...state,
       activityBarItems: itemsCleared,
       filteredItems,
@@ -46,6 +47,7 @@ export const handleSideBarStateChange = async (state: ActivityBarState, id?: str
   const newActivityBarItems = markActiveViews(enabledItems, newActiveViewIds)
   const filteredItems = getFilteredActivityBarItems(newActivityBarItems, height, itemHeight, aiNativeLayout)
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- runs via wrapCommand (or from HandleClickIndex); moving to wrapAsyncCommand getState/updateState is a broader refactor
     ...state,
     activityBarItems: newActivityBarItems,
     currentViewletId: resolvedId,

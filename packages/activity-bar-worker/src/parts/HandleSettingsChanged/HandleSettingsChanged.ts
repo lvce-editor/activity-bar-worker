@@ -19,6 +19,7 @@ export const handleSettingsChanged = async (state: ActivityBarState): Promise<Ac
     getSideBarPosition(),
   ])
   const newState = {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- runs via wrapCommand (or from HandleClickIndex); moving to wrapAsyncCommand getState/updateState is a broader refactor
     ...state,
     accountEnabled,
     dragAndDropEnabled,

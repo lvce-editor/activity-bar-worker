@@ -20,6 +20,7 @@ export const handleClickOther = async (state: ActivityBarState, viewletId: strin
     const newActivityBarItems = markActiveViews(activityBarItems, newActiveViewIds)
     const filteredItems = getFilteredActivityBarItems(newActivityBarItems, height, itemHeight, aiNativeLayout)
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- runs via wrapCommand (or from HandleClickIndex); moving to wrapAsyncCommand getState/updateState is a broader refactor
       ...state,
       activityBarItems: newActivityBarItems,
       filteredItems,
@@ -31,6 +32,7 @@ export const handleClickOther = async (state: ActivityBarState, viewletId: strin
     const newActivityBarItems = markActiveViews(activityBarItems, withoutCurrentSideBarView)
     const filteredItems = getFilteredActivityBarItems(newActivityBarItems, height, itemHeight, aiNativeLayout)
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- runs via wrapCommand (or from HandleClickIndex); moving to wrapAsyncCommand getState/updateState is a broader refactor
       ...state,
       activityBarItems: newActivityBarItems,
       filteredItems,
@@ -44,6 +46,7 @@ export const handleClickOther = async (state: ActivityBarState, viewletId: strin
   const newActivityBarItems = markActiveViews(activityBarItems, newActiveViewIds)
   const filteredItems = getFilteredActivityBarItems(newActivityBarItems, height, itemHeight, aiNativeLayout)
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- runs via wrapCommand (or from HandleClickIndex); moving to wrapAsyncCommand getState/updateState is a broader refactor
     ...state,
     activityBarItems: newActivityBarItems,
     currentViewletId: viewletId,
