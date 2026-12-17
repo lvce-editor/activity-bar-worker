@@ -2,12 +2,13 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'activity-bar.panel-resize'
 
-export const test: Test = async ({ Command, expect, Locator, Panel }) => {
+export const test: Test = async ({ Command, expect, Locator }) => {
   const additionalViews = Locator('.ActivityBarItem[title="Additional Views"]')
   const search = Locator('.ActivityBarItem[title="Search"]')
 
   await Command.execute('Layout.handleResize', 800, 720)
-  await Panel.open('Problems')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Layout.showPanel', 'Problems')
   await Command.execute('Layout.handleSashPointerDown', 'Panel')
   await Command.execute('Layout.handleSashPointerMove', 0, 180)
 

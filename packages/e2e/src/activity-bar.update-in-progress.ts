@@ -2,14 +2,15 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'activity-bar.update-in-progress'
 
-export const test: Test = async ({ ActivityBar, expect, Locator }) => {
+export const test: Test = async ({ ActivityBar, Command, expect, Locator }) => {
   await ActivityBar.setAccountEnabled(true)
   // assert
   const activityBar = Locator('.ActivityBar')
   await expect(activityBar).toBeVisible()
 
   // act
-  await ActivityBar.setUpdateState({
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('ActivityBar.handleUpdateStateChange', {
     progress: 0,
     state: 1,
   })

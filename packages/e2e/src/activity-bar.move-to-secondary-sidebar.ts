@@ -9,7 +9,7 @@ interface LayoutState {
 
 export const name = 'activity-bar.move-to-secondary-sidebar'
 
-export const test: Test = async ({ ActivityBar, Command, ComponentState, ContextMenu, expect, Layout, Locator, SideBar }) => {
+export const test: Test = async ({ Command, ComponentState, ContextMenu, expect, Locator, SideBar }) => {
   const explorerItem = Locator('.ActivityBarItem[title="Explorer"]')
   const sourceControlView = Locator('.SecondarySideBar .Viewlet.SourceControl')
   const primarySourceControlView = Locator('.SideBar:not(.SecondarySideBar) .Viewlet.SourceControl')
@@ -24,7 +24,8 @@ export const test: Test = async ({ ActivityBar, Command, ComponentState, Context
 
   try {
     await SideBar.open('Explorer')
-    await ActivityBar.handleContextMenu(2, 0, 0, 'Search')
+    // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+    await Command.execute('ActivityBar.handleContextMenu', 2, 0, 0, 'Search')
     const body = Locator('body')
     await expect(body).toContainText('Move To')
     await ContextMenu.selectItem('Move To')
@@ -46,7 +47,8 @@ export const test: Test = async ({ ActivityBar, Command, ComponentState, Context
     }
 
     // A second move stays in the secondary host without duplicating the primary view.
-    await ActivityBar.handleContextMenu(2, 0, 0, 'Source Control')
+    // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+    await Command.execute('ActivityBar.handleContextMenu', 2, 0, 0, 'Source Control')
     await ContextMenu.selectItem('Move To')
     await ContextMenu.selectItem('Secondary Side Bar')
     await expect(primarySourceControlView).toHaveCount(0)
@@ -66,7 +68,8 @@ export const test: Test = async ({ ActivityBar, Command, ComponentState, Context
     }
 
     // Hiding and reopening the moved activity item keeps it in the secondary host.
-    await Layout.hideSecondarySideBar()
+    // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+    await Command.execute('Layout.hideSecondarySideBar')
     await expect(searchView).toHaveCount(0)
     await Command.execute('ActivityBar.handleClick', 0, -1000, -1000, 'Search')
     await expect(searchView).toBeVisible()
@@ -75,7 +78,8 @@ export const test: Test = async ({ ActivityBar, Command, ComponentState, Context
       throw new Error(`Expected Search to reopen in the secondary sidebar, got ${reopenedSecondary}`)
     }
   } finally {
-    await Layout.hideSecondarySideBar()
+    // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+    await Command.execute('Layout.hideSecondarySideBar')
     await ComponentState.setState(uid, {
       ...(await ComponentState.getState<LayoutState>(uid)),
       secondarySideBarView,

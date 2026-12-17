@@ -4,7 +4,8 @@ export const name = 'activity-bar.command-focus-previous-boundary'
 
 export const test: Test = async ({ ActivityBar, Command, expect, Locator }) => {
   await Command.execute('ActivityBar.handleFocus')
-  await ActivityBar.focusFirst()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('ActivityBar.focusFirst')
   await ActivityBar.focusPrevious()
 
   const explorer = Locator('.ActivityBarItem[title="Explorer"]')

@@ -5,11 +5,13 @@ export const skip = ['webkit']
 
 export const name = 'activity-bar.toggle-sidebar.explorer.repeated'
 
-export const test: Test = async ({ Command, expect, Layout, Locator }) => {
+export const test: Test = async ({ Command, expect, Locator }) => {
   const explorerView = Locator('.SideBar .Viewlet.Explorer')
   const sideBar = Locator('.SideBar')
-  await Layout.hideSideBar()
-  await Layout.hideSecondarySideBar()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Layout.hideSideBar')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Layout.hideSecondarySideBar')
   await expect(sideBar).toBeHidden()
 
   // act
