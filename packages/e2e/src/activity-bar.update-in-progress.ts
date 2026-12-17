@@ -2,14 +2,14 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'activity-bar.update-in-progress'
 
-export const test: Test = async ({ ActivityBar, Command, expect, Locator }) => {
+export const test: Test = async ({ ActivityBar, expect, Locator }) => {
   await ActivityBar.setAccountEnabled(true)
   // assert
   const activityBar = Locator('.ActivityBar')
   await expect(activityBar).toBeVisible()
 
   // act
-  await Command.execute('ActivityBar.handleUpdateStateChange', {
+  await ActivityBar.setUpdateState({
     progress: 0,
     state: 1,
   })

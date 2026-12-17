@@ -4,7 +4,19 @@ const trailingSlashPattern = /\/$/
 
 export const name = 'activity-bar.source-control-badge-updates-on-save'
 
-export const test: Test = async ({ ActivityBar, Command, Editor, expect, Extension, FileSystem, Locator, Main, SourceControl, Workspace }) => {
+export const test: Test = async ({
+  ActivityBar,
+  Command,
+  Editor,
+  expect,
+  Extension,
+  FileSystem,
+  Layout,
+  Locator,
+  Main,
+  SourceControl,
+  Workspace,
+}) => {
   const tmpDir = await FileSystem.getTmpDir()
   const uri = `${tmpDir}/settings.json`
   await FileSystem.writeFile(uri, '{}')
@@ -18,7 +30,7 @@ export const test: Test = async ({ ActivityBar, Command, Editor, expect, Extensi
   if (activationResult.error) {
     throw activationResult.error
   }
-  await Command.execute('Layout.handleExtensionsChanged')
+  await Layout.handleExtensionsChanged()
   await SourceControl.show()
 
   const sourceControlItem = Locator('.ActivityBarItem[title="Source Control"]')

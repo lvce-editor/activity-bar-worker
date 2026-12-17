@@ -5,7 +5,7 @@ export const name = 'activity-bar.command-focus-last-account-disabled'
 export const test: Test = async ({ ActivityBar, Command, expect, Locator }) => {
   await ActivityBar.setAccountEnabled(false)
   await Command.execute('ActivityBar.handleFocus')
-  await Command.execute('ActivityBar.focusLast')
+  await ActivityBar.focusLast()
 
   const account = Locator('.ActivityBarItem[title="Account"]')
   const settings = Locator('.ActivityBarItem[title="Settings"]')

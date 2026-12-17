@@ -9,7 +9,7 @@ interface LayoutState {
 
 export const name = 'activity-bar.move-to-secondary-sidebar'
 
-export const test: Test = async ({ Command, ComponentState, ContextMenu, expect, Locator, SideBar }) => {
+export const test: Test = async ({ ActivityBar, Command, ComponentState, ContextMenu, expect, Layout, Locator, SideBar }) => {
   const explorerItem = Locator('.ActivityBarItem[title="Explorer"]')
   const sourceControlView = Locator('.SecondarySideBar .Viewlet.SourceControl')
   const primarySourceControlView = Locator('.SideBar:not(.SecondarySideBar) .Viewlet.SourceControl')
@@ -24,7 +24,7 @@ export const test: Test = async ({ Command, ComponentState, ContextMenu, expect,
 
   try {
     await SideBar.open('Explorer')
-    await Command.execute('ActivityBar.handleContextMenu', 2, 0, 0, 'Search')
+    await ActivityBar.handleContextMenu(2, 0, 0, 'Search')
     const body = Locator('body')
     await expect(body).toContainText('Move To')
     await ContextMenu.selectItem('Move To')
@@ -46,7 +46,7 @@ export const test: Test = async ({ Command, ComponentState, ContextMenu, expect,
     }
 
     // A second move stays in the secondary host without duplicating the primary view.
-    await Command.execute('ActivityBar.handleContextMenu', 2, 0, 0, 'Source Control')
+    await ActivityBar.handleContextMenu(2, 0, 0, 'Source Control')
     await ContextMenu.selectItem('Move To')
     await ContextMenu.selectItem('Secondary Side Bar')
     await expect(primarySourceControlView).toHaveCount(0)
@@ -66,7 +66,7 @@ export const test: Test = async ({ Command, ComponentState, ContextMenu, expect,
     }
 
     // Hiding and reopening the moved activity item keeps it in the secondary host.
-    await Command.execute('Layout.hideSecondarySideBar')
+    await Layout.hideSecondarySideBar()
     await expect(searchView).toHaveCount(0)
     await Command.execute('ActivityBar.handleClick', 0, -1000, -1000, 'Search')
     await expect(searchView).toBeVisible()
@@ -75,7 +75,7 @@ export const test: Test = async ({ Command, ComponentState, ContextMenu, expect,
       throw new Error(`Expected Search to reopen in the secondary sidebar, got ${reopenedSecondary}`)
     }
   } finally {
-    await Command.execute('Layout.hideSecondarySideBar')
+    await Layout.hideSecondarySideBar()
     await ComponentState.setState(uid, {
       ...(await ComponentState.getState<LayoutState>(uid)),
       secondarySideBarView,

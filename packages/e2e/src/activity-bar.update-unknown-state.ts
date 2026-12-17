@@ -2,8 +2,8 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'activity-bar.update-unknown-state'
 
-export const test: Test = async ({ Command, expect, Locator }) => {
-  await Command.execute('ActivityBar.handleUpdateStateChange', {
+export const test: Test = async ({ ActivityBar, expect, Locator }) => {
+  await ActivityBar.setUpdateState({
     progress: -1,
     state: 999,
   })

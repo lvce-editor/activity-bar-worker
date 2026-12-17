@@ -5,11 +5,11 @@ export const skip = ['webkit']
 
 export const name = 'activity-bar.toggle-sidebar.explorer.repeated'
 
-export const test: Test = async ({ Command, expect, Locator }) => {
+export const test: Test = async ({ Command, expect, Layout, Locator }) => {
   const explorerView = Locator('.SideBar .Viewlet.Explorer')
   const sideBar = Locator('.SideBar')
-  await Command.execute('Layout.hideSideBar')
-  await Command.execute('Layout.hideSecondarySideBar')
+  await Layout.hideSideBar()
+  await Layout.hideSecondarySideBar()
   await expect(sideBar).toBeHidden()
 
   // act
