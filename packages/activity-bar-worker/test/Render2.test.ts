@@ -5,6 +5,7 @@ import { RendererProcess } from '@lvce-editor/rpc-registry'
 import type { ActivityBarState } from '../src/parts/ActivityBarState/ActivityBarState.ts'
 import * as ActivityBarStates from '../src/parts/ActivityBarStates/ActivityBarStates.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
+import * as Diff2 from '../src/parts/Diff2/Diff2.ts'
 import * as DiffType from '../src/parts/DiffType/DiffType.ts'
 import * as FocusId from '../src/parts/FocusId/FocusId.ts'
 import * as Render2 from '../src/parts/Render2/Render2.ts'
@@ -30,9 +31,8 @@ test('render2 updates states in registry and returns commands', async () => {
 
 test('render2 returns empty commands array for empty diffResult', async () => {
   const uid = 456
-  const oldState: ActivityBarState = { ...createDefaultState(), focusedIndex: 0, uid }
-  const newState: ActivityBarState = { ...createDefaultState(), focusedIndex: 1, uid }
-  ActivityBarStates.set(uid, oldState, newState)
+  const state: ActivityBarState = { ...createDefaultState(), focusedIndex: 1, uid }
+  ActivityBarStates.set(uid, state, state)
   const diffResult: readonly number[] = []
 
   const commands = await Render2.render2(uid, diffResult)
@@ -81,7 +81,7 @@ test('render2 queues renderer commands and returns a lightweight commit marker',
   expect(result).toEqual([['Viewlet.commitPending', uid, 17]])
 })
 
-test('render2 leaves focus context management with the renderer worker without queueing empty commands', async () => {
+test('render2 leaves focus context management with the renderer worker', async () => {
   const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 23)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const uid = 333
@@ -91,8 +91,31 @@ test('render2 leaves focus context management with the renderer worker without q
 
   const result = await Render2.render2(uid, [DiffType.RenderFocusContext])
 
-  expect(queueCommands).not.toHaveBeenCalled()
-  expect(result).toEqual([['Viewlet.setFocusContext', uid, WhenExpression.FocusActivityBar]])
+  expect(queueCommands).toHaveBeenCalledWith(uid, [['Viewlet.focusSelector', uid, '#ActivityBar']])
+  expect(result).toEqual([
+    ['Viewlet.setFocusContext', uid, WhenExpression.FocusActivityBar],
+    ['Viewlet.commitPending', uid, 23],
+  ])
+})
+
+test('render2 renders state changes that happened after diff2 was computed', async () => {
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 31)
+  RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
+  const uid = 555
+  const state: ActivityBarState = { ...createDefaultState(), uid }
+  ActivityBarStates.set(uid, state, state)
+  const staleDiffResult = Diff2.diff2(uid)
+  ActivityBarStates.set(uid, state, { ...state, focus: FocusId.List, focused: true })
+
+  const result = await Render2.render2(uid, staleDiffResult)
+
+  expect(staleDiffResult).toEqual([])
+  expect(queueCommands).toHaveBeenCalledWith(uid, [['Viewlet.focusSelector', uid, '#ActivityBar']])
+  expect(result).toEqual([
+    ['Viewlet.setFocusContext', uid, WhenExpression.FocusActivityBar],
+    ['Viewlet.commitPending', uid, 31],
+  ])
+  expect(Diff2.diff2(uid)).toEqual([])
 })
 
 test('render2 skips queueCommands when there are no renderer commands', async () => {

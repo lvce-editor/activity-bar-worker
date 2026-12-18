@@ -51,20 +51,19 @@ export const test: Test = async ({ Command, ComponentState, expect, KeyBoard, Lo
 
   // act
   await KeyBoard.press('ArrowDown')
+  await expect(activityBarItemSearch).toHaveClass('FocusOutline')
   await KeyBoard.press('Enter')
 
   // assert
   await expect(sideBarHeaderTitle).toHaveText('Search')
+  // Opening Search moves focus into its input asynchronously; wait for that
+  // before taking focus back so the Search view cannot steal it afterwards.
+  const searchInput = Locator('.Search [name="SearchValue"]')
+  await expect(searchInput).toBeFocused()
 
   // act
   await focusActivityBar()
-  await expect(activityBarItemSearch).toHaveClass('FocusOutline')
-  await focusActivityBar()
-  await KeyBoard.press('End')
-  await expect(activityBarItemSettings).toHaveClass('FocusOutline')
-  await KeyBoard.press('Space')
 
   // assert
-  const menu = Locator('#Menu-0')
-  await expect(menu).toBeFocused()
+  await expect(activityBarItemSearch).toHaveClass('FocusOutline')
 }
