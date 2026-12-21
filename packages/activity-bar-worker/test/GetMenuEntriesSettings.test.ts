@@ -16,33 +16,33 @@ test('getMenuEntriesSettings returns correct menu entries for Web platform', () 
   const result: readonly MenuEntry[] = getMenuEntriesSettings(state)
 
   expect(result.length).toBe(6)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     command: 'QuickPick.showEverything',
     flags: MenuItemFlags.None,
     id: 'commandPalette',
     label: ActivityBarStrings.commandPalette(),
   })
   expect(result[1]).toBe(MenuEntrySeparator.menuEntrySeparator)
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     command: 'Preferences.openSettingsJson',
     flags: MenuItemFlags.None,
     id: 'settings',
     label: ActivityBarStrings.settings(),
   })
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     args: ['app://keybindings'],
     command: 'Main.openUri',
     flags: MenuItemFlags.None,
     id: 'keyboardShortcuts',
     label: ActivityBarStrings.keyboardShortcuts(),
   })
-  expect(result[4]).toEqual({
+  expect(result[4]).toStrictEqual({
     command: 'QuickPick.showColorTheme',
     flags: MenuItemFlags.None,
     id: 'colorTheme',
     label: ActivityBarStrings.colorTheme(),
   })
-  expect(result[5]).toEqual({
+  expect(result[5]).toStrictEqual({
     args: [{ menuId: LAYOUT_SUBMENU_ID }],
     command: '',
     flags: MenuItemFlags.SubMenu,
@@ -60,34 +60,34 @@ test('getMenuEntriesSettings includes checkForUpdates for Electron platform', ()
   const result: readonly MenuEntry[] = getMenuEntriesSettings(state)
 
   expect(result.length).toBe(8)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     command: 'QuickPick.showEverything',
     flags: MenuItemFlags.None,
     id: 'commandPalette',
     label: ActivityBarStrings.commandPalette(),
   })
   expect(result[1]).toBe(MenuEntrySeparator.menuEntrySeparator)
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     command: 'Preferences.openSettingsJson',
     flags: MenuItemFlags.None,
     id: 'settings',
     label: ActivityBarStrings.settings(),
   })
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     args: ['app://keybindings'],
     command: 'Main.openUri',
     flags: MenuItemFlags.None,
     id: 'keyboardShortcuts',
     label: ActivityBarStrings.keyboardShortcuts(),
   })
-  expect(result[4]).toEqual({
+  expect(result[4]).toStrictEqual({
     command: 'QuickPick.showColorTheme',
     flags: MenuItemFlags.None,
     id: 'colorTheme',
     label: ActivityBarStrings.colorTheme(),
   })
   expect(result[6]).toBe(MenuEntrySeparator.menuEntrySeparator)
-  expect(result[7]).toEqual({
+  expect(result[7]).toStrictEqual({
     command: 'AutoUpdater.checkForUpdates',
     flags: MenuItemFlags.None,
     id: 'checkForUpdates',
@@ -116,7 +116,7 @@ test('getMenuEntriesSettings keyboardShortcuts has correct args', () => {
 
   const keyboardShortcutsEntry = result.find((entry) => entry.id === 'keyboardShortcuts')
   expect(keyboardShortcutsEntry).toBeDefined()
-  expect(keyboardShortcutsEntry?.args).toEqual(['app://keybindings'])
+  expect(keyboardShortcutsEntry?.args).toStrictEqual(['app://keybindings'])
 })
 
 test('getMenuEntriesSettings all entries have correct flags', () => {

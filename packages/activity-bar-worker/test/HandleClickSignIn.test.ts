@@ -13,5 +13,5 @@ test('handleClickSignIn delegates to layout signIn and returns the same state', 
   const result = await handleClickSignIn(state)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['Layout.signIn']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.signIn']])
 })

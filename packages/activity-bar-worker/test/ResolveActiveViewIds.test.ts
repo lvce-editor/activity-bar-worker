@@ -41,24 +41,24 @@ test('resolveActiveViewIds preserves explicit active views', () => {
     activityBarItems: items.map((item) => ({ ...item, flags: item.flags | ActivityBarItemFlags.Selected })),
     selectedIndex: 0,
   }
-  expect(resolveActiveViewIds(state, items)).toEqual(['Explorer', 'Search'])
+  expect(resolveActiveViewIds(state, items)).toStrictEqual(['Explorer', 'Search'])
 })
 
 test('resolveActiveViewIds returns no views when there is no legacy selection', () => {
-  expect(resolveActiveViewIds(createDefaultState(), items)).toEqual([])
+  expect(resolveActiveViewIds(createDefaultState(), items)).toStrictEqual([])
 })
 
 test('resolveActiveViewIds migrates a legacy selection from existing items', () => {
   const state = { ...createDefaultState(), activityBarItems: items, selectedIndex: 1 }
-  expect(resolveActiveViewIds(state, [])).toEqual(['Search'])
+  expect(resolveActiveViewIds(state, [])).toStrictEqual(['Search'])
 })
 
 test('resolveActiveViewIds migrates a legacy selection from rebuilt items', () => {
   const state = { ...createDefaultState(), selectedIndex: 0 }
-  expect(resolveActiveViewIds(state, items)).toEqual(['Explorer'])
+  expect(resolveActiveViewIds(state, items)).toStrictEqual(['Explorer'])
 })
 
 test('resolveActiveViewIds ignores a missing legacy selection', () => {
   const state = { ...createDefaultState(), selectedIndex: 5 }
-  expect(resolveActiveViewIds(state, items)).toEqual([])
+  expect(resolveActiveViewIds(state, items)).toStrictEqual([])
 })

@@ -69,7 +69,7 @@ test('handleBadgeCountChange updates filteredItems with badge counts', async () 
 
   const result: ActivityBarState = await handleBadgeCountChange(state)
 
-  expect(mockRpc.invocations).toEqual([['Layout.getBadgeCounts']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getBadgeCounts']])
   expect(result.filteredItems.length).toBe(3)
   expect(result.filteredItems[0].badgeText).toBe('5')
   expect(result.filteredItems[1].badgeText).toBe('')
@@ -137,7 +137,7 @@ test('handleBadgeCountChange applies partial badge count changes without queryin
 
   const result = await handleBadgeCountChange(state, { item1: 5, item2: 0 })
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(result.activityBarItems[0].badgeText).toBe('5')
   expect(result.activityBarItems[1].badgeText).toBe('')
   expect(result.activityBarItems[2].badgeText).toBe('4')
@@ -248,7 +248,7 @@ test('handleBadgeCountChange handles empty filteredItems', async () => {
 
   const result: ActivityBarState = await handleBadgeCountChange(state)
 
-  expect(mockRpc.invocations).toEqual([['Layout.getBadgeCounts']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getBadgeCounts']])
   expect(result.filteredItems.length).toBe(0)
   expect(result).not.toBe(state)
 })

@@ -25,7 +25,7 @@ test('toContextMenuItem creates menu entry with correct command', () => {
   expect(result.command).toBe('ActivityBar.toggleActivityBarItem')
   expect(result.id).toBe('toggle-Explorer')
   expect(result.label).toBe('Explorer')
-  expect(result.args).toEqual(['Explorer'])
+  expect(result.args).toStrictEqual(['Explorer'])
 })
 
 test('toContextMenuItem marks enabled items as checked', () => {
@@ -127,7 +127,7 @@ test('toContextMenuItem passes item id as argument', () => {
   const result = toContextMenuItem(item)
 
   expect(result.args).toBeDefined()
-  expect(result.args).toEqual(['Debug'])
+  expect(result.args).toStrictEqual(['Debug'])
   expect(result.args[0]).toBe('Debug')
 })
 

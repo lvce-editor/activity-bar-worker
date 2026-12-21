@@ -13,12 +13,12 @@ test('focuses the activity bar when focus is List', () => {
     uid: 123,
   }
 
-  expect(renderFocus(oldState, newState)).toEqual([ViewletCommand.FocusSelector, 123, '#ActivityBar'])
+  expect(renderFocus(oldState, newState)).toStrictEqual([ViewletCommand.FocusSelector, 123, '#ActivityBar'])
 })
 
 test('does not focus the activity bar when focus is not List', () => {
   const oldState: ActivityBarState = createDefaultState()
   const newState: ActivityBarState = createDefaultState()
 
-  expect(renderFocus(oldState, newState)).toEqual([])
+  expect(renderFocus(oldState, newState)).toStrictEqual([])
 })

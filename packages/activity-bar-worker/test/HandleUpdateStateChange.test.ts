@@ -96,7 +96,7 @@ test('handleUpdateStateChange should not modify Settings item for other states',
 
   const result = await handleUpdateStateChange(state, config)
 
-  expect(result.filteredItems[0]).toEqual(settingsItem)
+  expect(result.filteredItems[0]).toStrictEqual(settingsItem)
   expect(result.updateProgress).toBe(50)
   expect(result.updateState).toBe(UpdateState.DownloadingUpdate)
 })
@@ -213,7 +213,7 @@ test('handleUpdateStateChange should only modify Settings item, not other items'
 
   expect(result.filteredItems[0].badgeIcon).toBe('clock')
   expect(result.filteredItems[0].flags & ActivityBarItemFlags.Progress).toBe(ActivityBarItemFlags.Progress)
-  expect(result.filteredItems[1]).toEqual(otherItem)
+  expect(result.filteredItems[1]).toStrictEqual(otherItem)
 })
 
 test('handleUpdateStateChange should handle Settings item with existing flags', async () => {
@@ -273,7 +273,7 @@ test('handleUpdateStateChange should handle state without Settings item', async 
 
   const result = await handleUpdateStateChange(state, config)
 
-  expect(result.filteredItems[0]).toEqual(otherItem)
+  expect(result.filteredItems[0]).toStrictEqual(otherItem)
   expect(result.updateProgress).toBe(50)
   expect(result.updateState).toBe(UpdateState.CheckingForUpdate)
 })
@@ -334,7 +334,7 @@ test('handleUpdateStateChange should handle InstallingUpdated state', async () =
 
   const result = await handleUpdateStateChange(state, config)
 
-  expect(result.filteredItems[0]).toEqual(settingsItem)
+  expect(result.filteredItems[0]).toStrictEqual(settingsItem)
   expect(result.updateProgress).toBe(90)
   expect(result.updateState).toBe(UpdateState.InstallingUpdated)
 })

@@ -24,7 +24,7 @@ test('getActivityBarItemWithBadgeDom returns empty array when badgeText is missi
 
   const result = getActivityBarItemWithBadgeDom(item)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getActivityBarItemWithBadgeDom returns empty array when badgeText is empty string', () => {
@@ -45,7 +45,7 @@ test('getActivityBarItemWithBadgeDom returns empty array when badgeText is empty
 
   const result = getActivityBarItemWithBadgeDom(item)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getActivityBarItemWithBadgeDom creates correct DOM structure with badgeText', () => {
@@ -75,7 +75,7 @@ test('getActivityBarItemWithBadgeDom creates correct DOM structure with badgeTex
   expect(result[1].className).toBe('Icon MaskIconExplorer')
   expect(result[2].className).toBe(ClassNames.ActivityBarItemBadge)
   expect(result[2].childCount).toBe(1)
-  expect(result[3]).toEqual(text('5'))
+  expect(result[3]).toStrictEqual(text('5'))
 })
 
 test('getActivityBarItemWithBadgeDom handles Tab flag', () => {
@@ -252,7 +252,7 @@ test('getActivityBarItemWithBadgeDom uses correct badgeText', () => {
 
   const result = getActivityBarItemWithBadgeDom(item)
 
-  expect(result[3]).toEqual(text('42'))
+  expect(result[3]).toStrictEqual(text('42'))
 })
 
 test('getActivityBarItemWithBadgeDom adds ariaHasPopup for settings item', () => {

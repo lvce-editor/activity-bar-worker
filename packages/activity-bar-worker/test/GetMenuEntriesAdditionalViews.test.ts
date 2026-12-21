@@ -48,12 +48,12 @@ test('getMenuEntriesAdditionalViews returns empty array when no items are hidden
 
   const result = getMenuEntriesAdditionalViews(state)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getMenuEntriesAdditionalViews returns the destination for Move To', () => {
   const result = getMenuEntriesAdditionalViews(createDefaultState(), { action: 'moveTo', viewletId: 'Explorer' })
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       args: ['Explorer'],
       command: 'Layout.moveViewletToSecondarySideBar',
@@ -189,7 +189,7 @@ test('getMenuEntriesAdditionalViews returns empty array when all items fit in vi
 
   const result = getMenuEntriesAdditionalViews(state)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getMenuEntriesAdditionalViews returns menu entries for hidden items', () => {
@@ -346,7 +346,7 @@ test('getMenuEntriesAdditionalViews returns menu entries for hidden items', () =
   const result = getMenuEntriesAdditionalViews(state)
 
   expect(result.length).toBeGreaterThan(0)
-  expect(result[0].args).toEqual(['item7'])
+  expect(result[0].args).toStrictEqual(['item7'])
   expect(result[0].command).toBe('ActivityBar.handleClickOther')
   expect(result[0].flags).toBe(MenuItemFlags.None)
   expect(result[0].id).toBe('open-item7')
@@ -846,7 +846,7 @@ test('getMenuEntriesAdditionalViews returns Account as a submenu', () => {
 
   const result = getMenuEntriesAdditionalViews(state)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       args: ['Explorer'],
       command: 'ActivityBar.handleClickOther',

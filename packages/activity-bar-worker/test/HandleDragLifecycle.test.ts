@@ -33,8 +33,8 @@ test('drag end and leave clear their transient state', () => {
     dropIndicator: { id: 'Search', position: DropIndicatorPosition.Before as DropIndicatorPosition.Position },
   }
 
-  expect(handleDragEnd(state)).toEqual({ ...createDefaultState(), draggedItemId: undefined, dropIndicator: undefined })
-  expect(handleDragLeave(state)).toEqual({ ...createDefaultState(), draggedItemId: 'Explorer', dropIndicator: undefined })
+  expect(handleDragEnd(state)).toStrictEqual({ ...createDefaultState(), draggedItemId: undefined, dropIndicator: undefined })
+  expect(handleDragLeave(state)).toStrictEqual({ ...createDefaultState(), draggedItemId: 'Explorer', dropIndicator: undefined })
   expect(handleDragEnd(emptyState)).toBe(emptyState)
   expect(handleDragLeave(emptyState)).toBe(emptyState)
 })

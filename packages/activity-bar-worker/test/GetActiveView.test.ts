@@ -13,7 +13,7 @@ test('getActiveView returns the active view from Layout.getActiveSideBarView', a
 
   const result = await getActiveView()
 
-  expect(mockRpc.invocations).toEqual([['Layout.getActiveSideBarView']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getActiveSideBarView']])
   expect(result).toBe(mockActiveView)
 })
 
@@ -26,6 +26,6 @@ test('getActiveView returns Explorer as fallback when invoke fails', async () =>
 
   const result = await getActiveView()
 
-  expect(mockRpc.invocations).toEqual([['Layout.getActiveSideBarView']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getActiveSideBarView']])
   expect(result).toBe(ViewletModuleId.Explorer)
 })

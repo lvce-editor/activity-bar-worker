@@ -526,7 +526,7 @@ test('getFilteredActivityBarItems excludes disabled items', () => {
 
   const result = getFilteredActivityBarItems(items, 300, 50)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       badgeIcon: '',
       badgeText: '',

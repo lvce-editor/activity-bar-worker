@@ -7,7 +7,7 @@ test('show calls SideBar.show when sideBarVisible is true', async () => {
     'SideBar.show'() {},
   })
   await show(true, 'test-id')
-  expect(mockRpc.invocations).toEqual([['SideBar.show', 'test-id']])
+  expect(mockRpc.invocations).toStrictEqual([['SideBar.show', 'test-id']])
 })
 
 test('show calls Layout.showSideBar when sideBarVisible is false', async () => {
@@ -16,7 +16,7 @@ test('show calls Layout.showSideBar when sideBarVisible is false', async () => {
     'SideBar.show'() {},
   })
   await show(false, 'test-id')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['SideBar.show', 'test-id'],
     ['Layout.showSideBar', 'test-id'],
   ])
@@ -27,7 +27,7 @@ test('hide calls Layout.hideSideBar', async () => {
     'Layout.hideSideBar'() {},
   })
   await hide()
-  expect(mockRpc.invocations).toEqual([['Layout.hideSideBar']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.hideSideBar']])
 })
 
 test('toggle calls Layout.toggleSideBarView', async () => {
@@ -35,5 +35,5 @@ test('toggle calls Layout.toggleSideBarView', async () => {
     'Layout.toggleSideBarView'() {},
   })
   await toggle('test-id')
-  expect(mockRpc.invocations).toEqual([['Layout.toggleSideBarView', 'test-id']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.toggleSideBarView', 'test-id']])
 })

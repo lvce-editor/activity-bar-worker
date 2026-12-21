@@ -14,5 +14,5 @@ test('sleep returns the full current state', () => {
   }
   ActivityBarStates.set(1, state, state)
 
-  expect(sleep(1)).toEqual(state)
+  expect(sleep(1)).toStrictEqual(state)
 })

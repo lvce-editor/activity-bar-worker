@@ -13,7 +13,7 @@ test('handleClickAdditionalViews calls ContextMenu.show with correct parameters'
 
   const result = await handleClickAdditionalViews(state, 100, 200, 'Additional Views')
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       0,
@@ -35,7 +35,7 @@ test('handleClickAdditionalViews returns the same state', async () => {
   const result = await handleClickAdditionalViews(state, 50, 75, 'Additional Views')
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       0,
@@ -56,7 +56,7 @@ test('handleClickAdditionalViews calls ContextMenu.show with different coordinat
   await handleClickAdditionalViews(state, 0, 0, 'Additional Views')
   await handleClickAdditionalViews(state, 500, 1000, 'Additional Views')
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       0,
@@ -84,7 +84,7 @@ test('handleClickAdditionalViews calls with ActivityBarAdditionalViews MenuEntry
 
   await handleClickAdditionalViews(state, 10, 20, 'Additional Views')
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       0,
@@ -107,7 +107,7 @@ test('handleClickAdditionalViews opens submenus to the left when the side bar is
 
   await handleClickAdditionalViews(state, 100, 200, 'Additional Views')
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       0,
@@ -130,7 +130,7 @@ test('handleClickAdditionalViews preserves state regardless of viewletId', async
 
   expect(result1).toBe(state)
   expect(result2).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       0,

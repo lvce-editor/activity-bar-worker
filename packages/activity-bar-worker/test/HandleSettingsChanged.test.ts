@@ -153,7 +153,7 @@ test('handleSettingsChanged gets accountEnabled from preferences', async () => {
 
   const result: ActivityBarState = await handleSettingsChanged(state)
 
-  expect(mockRpc.invocations).toEqual(
+  expect(mockRpc.invocations).toStrictEqual(
     expect.arrayContaining([['Layout.getBadgeCounts'], ['Layout.getSideBarPosition'], ['Preferences.get', 'activityBar.accountEnabled']]),
   )
   expect(result.accountEnabled).toBe(true)
@@ -184,7 +184,7 @@ test('handleSettingsChanged includes contributed views from extension management
   const state: ActivityBarState = createDefaultState()
   const result: ActivityBarState = await handleSettingsChanged(state)
 
-  expect(rendererMockRpc.invocations).toEqual(expect.arrayContaining([['Layout.getBadgeCounts'], ['Layout.getSideBarPosition']]))
-  expect(extensionManagementMockRpc.invocations).toEqual([['Extensions.getViews', '', 0]])
+  expect(rendererMockRpc.invocations).toStrictEqual(expect.arrayContaining([['Layout.getBadgeCounts'], ['Layout.getSideBarPosition']]))
+  expect(extensionManagementMockRpc.invocations).toStrictEqual([['Extensions.getViews', '', 0]])
   expect(result.activityBarItems.some((item) => item.id === 'sample.views.testing' && item.title === 'Testing')).toBe(true)
 })

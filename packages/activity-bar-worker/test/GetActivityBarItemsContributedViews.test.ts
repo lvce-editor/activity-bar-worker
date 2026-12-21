@@ -13,7 +13,7 @@ test('getActivityBarItems includes contributed views', () => {
     },
   ])
 
-  expect(items).toEqual(
+  expect(items).toStrictEqual(
     expect.arrayContaining([
       {
         badgeIcon: '',
@@ -47,7 +47,7 @@ test.each([
     },
   ])
 
-  expect(items.find((item) => item.id === 'chat.views.voice')).toEqual({
+  expect(items.find((item) => item.id === 'chat.views.voice')).toStrictEqual({
     badgeIcon: '',
     badgeText: '',
     customIconClass: '',
@@ -80,7 +80,7 @@ test('getActivityBarItems stores custom icon metadata for url-like contributed v
     },
   ])
 
-  expect(items).toEqual(expect.arrayContaining([expectedItem]))
+  expect(items).toStrictEqual(expect.arrayContaining([expectedItem]))
 })
 
 test('getActivityBarItems stores custom icon metadata for lvce contributed view icon', () => {
@@ -94,7 +94,7 @@ test('getActivityBarItems stores custom icon metadata for lvce contributed view 
   ])
   const item = items.find((item) => item.id === 'hetzner.views.cloud')
 
-  expect(item).toEqual({
+  expect(item).toStrictEqual({
     badgeIcon: '',
     badgeText: '',
     customIconClass: expect.stringMatching(customIconClassRegex),
@@ -138,7 +138,7 @@ test('getActivityBarItems uses fallback values for missing contributed view meta
 
   const item = items.find((item) => item.id === 'sample.views.fallback')
 
-  expect(item).toEqual({
+  expect(item).toStrictEqual({
     badgeIcon: '',
     badgeText: '',
     customIconClass: '',
@@ -168,6 +168,6 @@ test('getActivityBarItems restores order for contributed IDs that match object p
   const items = getActivityBarItems({ ...state, activityBarItems }, [retainedView, newView])
 
   expect(items[0]?.id).toBe(retainedView.id)
-  expect(items.slice(-2).map((item) => item.id)).toEqual([newView.id, 'Settings'])
+  expect(items.slice(-2).map((item) => item.id)).toStrictEqual([newView.id, 'Settings'])
   expect(items.some((item) => item.id === removedView.id)).toBe(false)
 })

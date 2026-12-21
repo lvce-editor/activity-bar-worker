@@ -13,7 +13,7 @@ test('applyRender returns empty array when diffResult is empty', () => {
 
   const result: readonly any[] = applyRender(oldState, newState, diffResult)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('applyRender returns empty array when diffResult contains RenderCss', () => {
@@ -23,7 +23,7 @@ test('applyRender returns empty array when diffResult contains RenderCss', () =>
 
   const result: readonly any[] = applyRender(oldState, newState, diffResult)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     [
       'Viewlet.setCss',
       0,
@@ -46,7 +46,7 @@ test('applyRender returns empty array when diffResult contains RenderFocusContex
 
   const result: readonly any[] = applyRender(oldState, newState, diffResult)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('applyRender returns commands when diffResult contains RenderFocusContext with focus List', () => {
@@ -94,7 +94,7 @@ test('applyRender filters out empty results', () => {
 
   const result: readonly any[] = applyRender(oldState, newState, diffResult)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     [
       'Viewlet.setCss',
       123,
@@ -141,7 +141,7 @@ test('applyRender returns new array each time', () => {
   const result2: readonly any[] = applyRender(oldState, newState, diffResult)
 
   expect(result1).not.toBe(result2)
-  expect(result1).toEqual(result2)
+  expect(result1).toStrictEqual(result2)
 })
 
 test('applyRender throws error for unknown diffType', () => {

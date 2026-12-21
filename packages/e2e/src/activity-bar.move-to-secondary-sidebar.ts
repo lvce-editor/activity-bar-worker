@@ -24,7 +24,6 @@ export const test: Test = async ({ Command, ComponentState, ContextMenu, expect,
 
   try {
     await SideBar.open('Explorer')
-    // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
     await Command.execute('ActivityBar.handleContextMenu', 2, 0, 0, 'Search')
     const body = Locator('body')
     await expect(body).toContainText('Move To')
@@ -47,7 +46,6 @@ export const test: Test = async ({ Command, ComponentState, ContextMenu, expect,
     }
 
     // A second move stays in the secondary host without duplicating the primary view.
-    // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
     await Command.execute('ActivityBar.handleContextMenu', 2, 0, 0, 'Source Control')
     await ContextMenu.selectItem('Move To')
     await ContextMenu.selectItem('Secondary Side Bar')

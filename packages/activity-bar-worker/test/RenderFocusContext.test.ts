@@ -15,7 +15,7 @@ test('renderFocusContext returns focus context when focus is List', () => {
 
   const result: readonly any[] = renderFocusContext(oldState, newState)
 
-  expect(result).toEqual([ViewletCommand.SetFocusContext, 123, WhenExpression.FocusActivityBar])
+  expect(result).toStrictEqual([ViewletCommand.SetFocusContext, 123, WhenExpression.FocusActivityBar])
 })
 
 test('renderFocusContext returns empty array when focus is not List', () => {

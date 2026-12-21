@@ -192,7 +192,7 @@ test('updateItemsWithBadgeCount handles empty items array', async () => {
 
   const result: readonly ActivityBarItem[] = await updateItemsWithBadgeCount(items)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
   expect(result.length).toBe(0)
 })
 

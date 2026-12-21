@@ -6,7 +6,7 @@ import { menuEntryMoveSideBar } from '../src/parts/MenuEntryMoveSideBar/MenuEntr
 test('menuEntryMoveSideBar returns correct menu entry for Left side bar location', () => {
   const result = menuEntryMoveSideBar(SideBarLocationType.Left)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     command: 'Layout.moveSideBarRight',
     flags: MenuItemFlags.None,
     id: 'moveSideBarRight',
@@ -17,7 +17,7 @@ test('menuEntryMoveSideBar returns correct menu entry for Left side bar location
 test('menuEntryMoveSideBar returns correct menu entry for Right side bar location', () => {
   const result = menuEntryMoveSideBar(SideBarLocationType.Right)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     command: 'Layout.moveSideBarLeft',
     flags: MenuItemFlags.None,
     id: 'moveSideBarLeft',

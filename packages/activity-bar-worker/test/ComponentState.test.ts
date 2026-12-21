@@ -36,7 +36,7 @@ test('gets the current live component DOM', () => {
 
   const dom = getComponentDom(uid)
 
-  expect(dom).toEqual(expect.arrayContaining([expect.objectContaining({ id: 'ActivityBar' })]))
+  expect(dom).toStrictEqual(expect.arrayContaining([expect.objectContaining({ id: 'ActivityBar' })]))
   expect(dom).toHaveLength(2)
 })
 
@@ -49,7 +49,7 @@ test('gets and sets the live component state', async () => {
   expect(getComponentState(uid)).toBe(oldState)
   await setComponentState(uid, newState)
 
-  expect(ActivityBarStates.get(uid)).toEqual({ newState, oldState, scheduledState: newState })
+  expect(ActivityBarStates.get(uid)).toStrictEqual({ newState, oldState, scheduledState: newState })
 })
 
 test('rejects an invalid live component state', async () => {

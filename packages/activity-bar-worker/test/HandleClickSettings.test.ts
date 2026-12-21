@@ -13,7 +13,7 @@ test('handleClickSettings calls ContextMenu.show with correct parameters', async
 
   const result = await handleClickSettings(state, 100, 200, 'Settings')
 
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 100, 200, { menuId: MenuEntryId.Settings }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 100, 200, { menuId: MenuEntryId.Settings }]])
   expect(result).toBe(state)
 })
 
@@ -26,7 +26,7 @@ test('handleClickSettings returns the same state', async () => {
   const result = await handleClickSettings(state, 50, 75, 'Settings')
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 50, 75, { menuId: MenuEntryId.Settings }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 50, 75, { menuId: MenuEntryId.Settings }]])
 })
 
 test('handleClickSettings calls ContextMenu.show with different coordinates', async () => {
@@ -38,7 +38,7 @@ test('handleClickSettings calls ContextMenu.show with different coordinates', as
   await handleClickSettings(state, 0, 0, 'Settings')
   await handleClickSettings(state, 500, 1000, 'Settings')
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ContextMenu.show2', 0, MenuEntryId.Settings, 0, 0, { menuId: MenuEntryId.Settings }],
     ['ContextMenu.show2', 0, MenuEntryId.Settings, 500, 1000, { menuId: MenuEntryId.Settings }],
   ])
@@ -52,7 +52,7 @@ test('handleClickSettings calls with Settings MenuEntryId', async () => {
 
   await handleClickSettings(state, 10, 20, 'Settings')
 
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 10, 20, { menuId: MenuEntryId.Settings }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 10, 20, { menuId: MenuEntryId.Settings }]])
 })
 
 test('handleClickSettings preserves state regardless of viewletId', async () => {
@@ -66,7 +66,7 @@ test('handleClickSettings preserves state regardless of viewletId', async () => 
 
   expect(result1).toBe(state)
   expect(result2).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ContextMenu.show2', 0, MenuEntryId.Settings, 100, 200, { menuId: MenuEntryId.Settings }],
     ['ContextMenu.show2', 0, MenuEntryId.Settings, 100, 200, { menuId: MenuEntryId.Settings }],
   ])

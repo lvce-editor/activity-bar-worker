@@ -9,7 +9,7 @@ test('renders internal drag data for a dragged item', () => {
     filteredItems: [{ id: 'Explorer', title: 'Explorer' } as any],
   }
 
-  expect(renderDragData(createDefaultState(), state)).toEqual([
+  expect(renderDragData(createDefaultState(), state)).toStrictEqual([
     'Viewlet.setDragData',
     0,
     {
@@ -27,7 +27,7 @@ test('renders internal drag data using the configured type', () => {
     filteredItems: [{ id: 'Explorer', title: 'Explorer' } as any],
   }
 
-  expect(renderDragData(createDefaultState(), state)).toEqual([
+  expect(renderDragData(createDefaultState(), state)).toStrictEqual([
     'Viewlet.setDragData',
     0,
     {
@@ -38,5 +38,5 @@ test('renders internal drag data using the configured type', () => {
 })
 
 test('does not render drag data without a visible dragged item', () => {
-  expect(renderDragData(createDefaultState(), createDefaultState())).toEqual([])
+  expect(renderDragData(createDefaultState(), createDefaultState())).toStrictEqual([])
 })

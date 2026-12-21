@@ -11,7 +11,7 @@ test('saveState returns an empty saved state object', () => {
 
   const result = saveState(state)
 
-  expect(result).toEqual({})
+  expect(result).toStrictEqual({})
 })
 
 test('saveState ignores transient view state', () => {
@@ -24,7 +24,7 @@ test('saveState ignores transient view state', () => {
 
   const result = saveState(state)
 
-  expect(result).toEqual({})
+  expect(result).toStrictEqual({})
 })
 
 test('saveState returns new object', () => {

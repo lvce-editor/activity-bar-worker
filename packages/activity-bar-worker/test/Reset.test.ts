@@ -24,7 +24,7 @@ test('default-to-default reset produces no renderer command', async () => {
   const diffResult = diff2(uid)
   const commands = await render2(uid, diffResult)
 
-  expect(commands).toEqual([])
+  expect(commands).toStrictEqual([])
 })
 
 test('dirty focus and selection reset with incremental patches', async () => {

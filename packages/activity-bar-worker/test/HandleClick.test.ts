@@ -40,7 +40,7 @@ test('handleClick calculates index correctly for first item', async () => {
   const result = await handleClick(state, MouseEventType.LeftClick, 0, 100)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 0, 100, { menuId: MenuEntryId.Settings }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 0, 100, { menuId: MenuEntryId.Settings }]])
 })
 
 test('handleClick calculates index correctly for second item', async () => {
@@ -94,7 +94,7 @@ test('handleClick calculates index correctly for second item', async () => {
   const result = await handleClick(state, MouseEventType.LeftClick, 0, settingsY)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 0, settingsY, { menuId: MenuEntryId.Settings }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 0, settingsY, { menuId: MenuEntryId.Settings }]])
 })
 
 test('handleClick calculates index correctly for multiple items', async () => {
@@ -164,7 +164,7 @@ test('handleClick calculates index correctly for multiple items', async () => {
   expect(result.currentViewletId).toBe('Explorer')
   expect(result.selectedIndex).toBe(0)
   expect(result.sideBarVisible).toBe(true)
-  expect(mockRpc.invocations).toEqual([['Layout.toggleSideBarView', 'Explorer']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.toggleSideBarView', 'Explorer']])
 })
 
 test('handleClick returns same state when button is not left click', async () => {
@@ -263,7 +263,7 @@ test('handleClick handles Explorer viewlet click', async () => {
   expect(result.currentViewletId).toBe('Explorer')
   expect(result.selectedIndex).toBe(0)
   expect(result.sideBarVisible).toBe(true)
-  expect(mockRpc.invocations).toEqual([['Layout.toggleSideBarView', 'Explorer']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.toggleSideBarView', 'Explorer']])
 })
 
 test('handleClick handles Additional Views viewlet click', async () => {
@@ -297,7 +297,7 @@ test('handleClick handles Additional Views viewlet click', async () => {
   const result = await handleClick(state, MouseEventType.LeftClick, 0, 100)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       0,
@@ -340,7 +340,7 @@ test('handleClick handles different y and itemHeight values', async () => {
   const result = await handleClick(state, MouseEventType.LeftClick, 64, 200)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 64, 200, { menuId: MenuEntryId.Settings }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 64, 200, { menuId: MenuEntryId.Settings }]])
 })
 
 test('handleClick handles Account button click', async () => {
@@ -375,7 +375,7 @@ test('handleClick handles Account button click', async () => {
   const result = await handleClick(state, MouseEventType.LeftClick, 0, 100)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Layout.refreshAuthState'],
     ['ContextMenu.show2', 0, ACCOUNT_MENU_ID, 0, 100, { menuId: ACCOUNT_MENU_ID, openSubMenuToLeft: false }],
   ])
@@ -415,7 +415,7 @@ test('handleClick opens the Account menu when refreshing auth state fails', asyn
   const result = await handleClick(state, MouseEventType.LeftClick, 0, 100)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Layout.refreshAuthState'],
     ['ContextMenu.show2', 0, ACCOUNT_MENU_ID, 0, 100, { menuId: ACCOUNT_MENU_ID, openSubMenuToLeft: false }],
   ])
@@ -454,7 +454,7 @@ test('handleClick opens the Account submenu to the left when the side bar is on 
   const result = await handleClick(state, MouseEventType.LeftClick, 500, 100)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Layout.refreshAuthState'],
     ['ContextMenu.show2', 0, ACCOUNT_MENU_ID, 500, 100, { menuId: ACCOUNT_MENU_ID, openSubMenuToLeft: true }],
   ])
@@ -537,7 +537,7 @@ test('handleClick resolves account button from bottom stack when settings is als
   const result = await handleClick(state, MouseEventType.LeftClick, 12, accountY)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Layout.refreshAuthState'],
     ['ContextMenu.show2', 0, ACCOUNT_MENU_ID, 12, accountY, { menuId: ACCOUNT_MENU_ID, openSubMenuToLeft: false }],
   ])
@@ -619,5 +619,5 @@ test('handleClick resolves settings from target name when geometry is stale', as
   const result = await handleClick(state, MouseEventType.LeftClick, 12, settingsY, 'Settings')
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 12, settingsY, { menuId: MenuEntryId.Settings }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 12, settingsY, { menuId: MenuEntryId.Settings }]])
 })

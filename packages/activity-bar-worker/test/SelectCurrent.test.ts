@@ -69,7 +69,7 @@ test('selectCurrent activates the focused settings item at its visual position',
   const result = await selectCurrent(state)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 34, 396, { menuId: MenuEntryId.Settings }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 34, 396, { menuId: MenuEntryId.Settings }]])
 })
 
 test('selectCurrent ignores an invalid focused index', async () => {

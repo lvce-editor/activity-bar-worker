@@ -23,7 +23,7 @@ test('getActivityBarItemVirtualDom uses badge dom when badgeText is present', ()
 
   const result = getActivityBarItemVirtualDom(item)
 
-  expect(result).toEqual(getActivityBarItemWithBadgeDom(item))
+  expect(result).toStrictEqual(getActivityBarItemWithBadgeDom(item))
 })
 
 test('getActivityBarItemVirtualDom adds item id as name', () => {

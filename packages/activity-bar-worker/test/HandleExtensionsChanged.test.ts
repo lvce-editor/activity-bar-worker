@@ -30,8 +30,8 @@ test('handleExtensionsChanged includes contributed views from extension manageme
   }
   const result: ActivityBarState = await handleExtensionsChanged(state)
 
-  expect(rendererMockRpc.invocations).toEqual([['Layout.getBadgeCounts']])
-  expect(extensionManagementMockRpc.invocations).toEqual([['Extensions.getViews', '', 7]])
+  expect(rendererMockRpc.invocations).toStrictEqual([['Layout.getBadgeCounts']])
+  expect(extensionManagementMockRpc.invocations).toStrictEqual([['Extensions.getViews', '', 7]])
   expect(result.activityBarItems.some((item) => item.id === 'sample.views.testing' && item.title === 'Testing')).toBe(true)
   expect(result).not.toBe(state)
 })
@@ -145,8 +145,8 @@ test('handleExtensionsChanged does not query settings or sidebar position', asyn
   const state: ActivityBarState = createDefaultState()
   await handleExtensionsChanged(state)
 
-  expect(rendererMockRpc.invocations).toEqual([['Layout.getBadgeCounts']])
-  expect(extensionManagementMockRpc.invocations).toEqual([['Extensions.getViews', '', 0]])
+  expect(rendererMockRpc.invocations).toStrictEqual([['Layout.getBadgeCounts']])
+  expect(extensionManagementMockRpc.invocations).toStrictEqual([['Extensions.getViews', '', 0]])
 })
 
 test('commandMap includes handleExtensionsChanged', () => {

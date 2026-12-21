@@ -26,7 +26,7 @@ const item = (id: string, flags = ActivityBarItemFlags.Tab | ActivityBarItemFlag
 test('clears an incomplete drag', async () => {
   const state = { ...createDefaultState(), draggedItemId: 'Explorer' }
 
-  await expect(run(state)).resolves.toEqual(createDefaultState())
+  await expect(run(state)).resolves.toStrictEqual(createDefaultState())
 })
 
 test('ignores an unrelated drop', async () => {
@@ -45,7 +45,7 @@ test('ignores an unrelated drop', async () => {
   const { activityBarItems } = state
 
   await expect(run(state)).resolves.toMatchObject({ activityBarItems })
-  expect(mockRpc.invocations).toEqual([['DragAndDrop.getDroppedItemsByDropId', 1, false]])
+  expect(mockRpc.invocations).toStrictEqual([['DragAndDrop.getDroppedItemsByDropId', 1, false]])
 })
 
 test('ignores a drop with no retained strings', async () => {
@@ -92,12 +92,12 @@ test('reorders an activity bar item and clears transient state', async () => {
 
   const result = await run(state)
 
-  expect(result.activityBarItems.map((entry) => entry.id)).toEqual(['Search', 'Source Control', 'Explorer'])
+  expect(result.activityBarItems.map((entry) => entry.id)).toStrictEqual(['Search', 'Source Control', 'Explorer'])
   expect(result.draggedItemId).toBeUndefined()
   expect(result.dropIndicator).toBeUndefined()
   expect(result.selectedIndex).toBe(2)
   expect(result.focusedIndex).toBe(2)
-  expect(mockRpc.invocations).toEqual([['DragAndDrop.getDroppedItemsByDropId', 1, true]])
+  expect(mockRpc.invocations).toStrictEqual([['DragAndDrop.getDroppedItemsByDropId', 1, true]])
 })
 
 test('keeps selection and focus indexes when they have no matching item', async () => {

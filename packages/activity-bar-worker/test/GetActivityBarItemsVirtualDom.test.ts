@@ -9,7 +9,7 @@ import * as GetActivityBarItemsVirtualDom from '../src/parts/GetActivityBarItems
 test('getVirtualDom returns empty array for empty items', () => {
   const result = GetActivityBarItemsVirtualDom.getVirtualDom([])
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getVirtualDom creates basic item without flags', () => {

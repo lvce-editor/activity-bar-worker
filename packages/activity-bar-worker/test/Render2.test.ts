@@ -26,7 +26,7 @@ test('render2 updates states in registry and returns commands', async () => {
   expect(commands).toBeDefined()
   expect(Array.isArray(commands)).toBe(true)
   const { newState: storedNewState, oldState: storedOldState } = ActivityBarStates.get(uid)
-  expect(storedOldState).toEqual(storedNewState)
+  expect(storedOldState).toStrictEqual(storedNewState)
 })
 
 test('render2 returns empty commands array for empty diffResult', async () => {
@@ -37,7 +37,7 @@ test('render2 returns empty commands array for empty diffResult', async () => {
 
   const commands = await Render2.render2(uid, diffResult)
 
-  expect(commands).toEqual([])
+  expect(commands).toStrictEqual([])
 })
 
 test('render2 handles multiple diff types', async () => {
@@ -64,7 +64,7 @@ test('render2 updates registry states correctly', async () => {
   const { newState: storedNewState, oldState: storedOldState } = ActivityBarStates.get(uid)
   expect(storedOldState.focusedIndex).toBe(1)
   expect(storedNewState.focusedIndex).toBe(1)
-  expect(storedOldState).toEqual(storedNewState)
+  expect(storedOldState).toStrictEqual(storedNewState)
 })
 
 test('render2 queues renderer commands and returns a lightweight commit marker', async () => {
@@ -78,7 +78,7 @@ test('render2 queues renderer commands and returns a lightweight commit marker',
   const result = await Render2.render2(uid, [DiffType.RenderItems])
 
   expect(queueCommands).toHaveBeenCalledWith(uid, [['Viewlet.setDom2', uid, []]])
-  expect(result).toEqual([['Viewlet.commitPending', uid, 17]])
+  expect(result).toStrictEqual([['Viewlet.commitPending', uid, 17]])
 })
 
 test('render2 leaves focus context management with the renderer worker', async () => {
@@ -92,7 +92,7 @@ test('render2 leaves focus context management with the renderer worker', async (
   const result = await Render2.render2(uid, [DiffType.RenderFocusContext])
 
   expect(queueCommands).toHaveBeenCalledWith(uid, [['Viewlet.focusSelector', uid, '#ActivityBar']])
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     ['Viewlet.setFocusContext', uid, WhenExpression.FocusActivityBar],
     ['Viewlet.commitPending', uid, 23],
   ])
@@ -109,13 +109,13 @@ test('render2 renders state changes that happened after diff2 was computed', asy
 
   const result = await Render2.render2(uid, staleDiffResult)
 
-  expect(staleDiffResult).toEqual([])
+  expect(staleDiffResult).toStrictEqual([])
   expect(queueCommands).toHaveBeenCalledWith(uid, [['Viewlet.focusSelector', uid, '#ActivityBar']])
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     ['Viewlet.setFocusContext', uid, WhenExpression.FocusActivityBar],
     ['Viewlet.commitPending', uid, 31],
   ])
-  expect(Diff2.diff2(uid)).toEqual([])
+  expect(Diff2.diff2(uid)).toStrictEqual([])
 })
 
 test('render2 skips queueCommands when there are no renderer commands', async () => {
@@ -128,5 +128,5 @@ test('render2 skips queueCommands when there are no renderer commands', async ()
   const result = await Render2.render2(uid, [])
 
   expect(queueCommands).not.toHaveBeenCalled()
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
