@@ -73,7 +73,7 @@ test('getMenuEntries returns account menu entries for logging in state', () => {
 
   const result = getMenuEntries(state, options)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       command: 'ActivityBar.handleClickSignIn',
       flags: 0,
@@ -96,7 +96,7 @@ test('getMenuEntries returns account menu entries for logged in state', () => {
 
   const result = getMenuEntries(state, options)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       args: [
         {
@@ -122,7 +122,7 @@ test('getMenuEntries returns account submenu entries', () => {
 
   const result = getMenuEntries(state, options)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       command: 'ActivityBar.handleClickSignOut',
       flags: 0,
@@ -135,7 +135,7 @@ test('getMenuEntries returns account submenu entries', () => {
 test('getMenuEntries routes each layout to its extension command', () => {
   const entries = getMenuEntries(createDefaultState(), { menuId: LAYOUT_SUBMENU_ID })
 
-  expect(entries).toEqual([
+  expect(entries).toStrictEqual([
     { args: ['chat2.showIdeLayout'], command: 'ExtensionHost.executeCommand', flags: MenuItemFlags.None, id: 'ideLayout', label: 'IDE' },
     { args: ['chat2.showAiNativeLayout'], command: 'ExtensionHost.executeCommand', flags: MenuItemFlags.None, id: 'chatLayout', label: 'Chat' },
     { args: ['chat2.showBoardLayout'], command: 'ExtensionHost.executeCommand', flags: MenuItemFlags.None, id: 'boardLayout', label: 'Board' },
@@ -150,5 +150,5 @@ test('getMenuEntries returns empty array for unknown menuId', () => {
 
   const result = getMenuEntries(state, options)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })

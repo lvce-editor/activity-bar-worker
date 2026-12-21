@@ -14,7 +14,7 @@ test('getMenuEntriesAccountLoggedOut returns sign in entry for logged out state'
 
   const result = getMenuEntriesAccountLoggedOut(state)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       command: 'ActivityBar.handleClickSignIn',
       flags: 0,
@@ -33,7 +33,7 @@ test('getMenuEntriesAccountLoggedOut returns signing in entry for logging in sta
 
   const result = getMenuEntriesAccountLoggedOut(state)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       command: 'ActivityBar.handleClickSignIn',
       flags: 0,
@@ -53,7 +53,7 @@ test('getMenuEntriesAccountLoggedIn returns account submenu entry for logged in 
 
   const result = getMenuEntriesAccountLoggedIn(state)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       args: [
         {
@@ -90,7 +90,7 @@ test('getMenuEntriesAccountSubMenu returns sign out entry for logged in state', 
 
   const result = getMenuEntriesAccountSubMenu(state)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       command: 'ActivityBar.handleClickSignOut',
       flags: 0,
@@ -108,7 +108,7 @@ test('getMenuEntriesAccountSubMenu returns signing out entry for logging out sta
 
   const result = getMenuEntriesAccountSubMenu(state)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       command: 'ActivityBar.handleClickSignOut',
       flags: 0,

@@ -54,8 +54,8 @@ test('handleSideBarStateChange clears the sidebar selection and focus when the s
 
   const result = await handleSideBarStateChange(state)
 
-  expect(mockRpc.invocations).toEqual([['Layout.getSideBarVisible']])
-  expect(result).toEqual({
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getSideBarVisible']])
+  expect(result).toStrictEqual({
     ...state,
     activityBarItems: [
       {
@@ -185,7 +185,7 @@ test('handleSideBarStateChange marks the requested viewlet when sidebar is visib
 
   const result = await handleSideBarStateChange(state, 'item2')
 
-  expect(mockRpc.invocations).toEqual([['Layout.getSideBarVisible']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getSideBarVisible']])
   expect(result.selectedIndex).toBe(1)
   expect(result.currentViewletId).toBe('item2')
   expect(result.sideBarVisible).toBe(true)
@@ -230,7 +230,7 @@ test('handleSideBarStateChange preserves activity bar focus when the requested v
 
   const result = await handleSideBarStateChange(state, 'item1')
 
-  expect(mockRpc.invocations).toEqual([['Layout.getSideBarVisible']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getSideBarVisible']])
   expect(result.focused).toBe(true)
   expect(result.focusedIndex).toBe(0)
 })
@@ -264,7 +264,7 @@ test('handleSideBarStateChange sets selectedIndex to -1 when requested viewlet i
 
   const result = await handleSideBarStateChange(state, 'missing')
 
-  expect(mockRpc.invocations).toEqual([['Layout.getSideBarVisible']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getSideBarVisible']])
   expect(result.selectedIndex).toBe(-1)
   expect(result.sideBarVisible).toBe(true)
 })
@@ -298,8 +298,8 @@ test('handleSideBarStateChange uses explicit hidden visibility without querying 
 
   const result = await handleSideBarStateChange(state, 'item1', false)
 
-  expect(mockRpc.invocations).toEqual([])
-  expect(result).toEqual({
+  expect(mockRpc.invocations).toStrictEqual([])
+  expect(result).toStrictEqual({
     ...state,
     activityBarItems: [
       {
@@ -395,7 +395,7 @@ test('handleSideBarStateChange switches the side bar while preserving another ac
 
   const result = await handleSideBarStateChange(state, 'Search', true)
 
-  expect(getActiveViewIds(result.activityBarItems)).toEqual(['Search', 'chat.voice'])
+  expect(getActiveViewIds(result.activityBarItems)).toStrictEqual(['Search', 'chat.voice'])
   expect(result.selectedIndex).toBe(1)
   expect(result.activityBarItems[0].flags & ActivityBarItemFlags.Selected).toBe(0)
   expect(result.activityBarItems[1].flags & ActivityBarItemFlags.Selected).toBe(ActivityBarItemFlags.Selected)
@@ -444,7 +444,7 @@ test('handleSideBarStateChange hides the side bar while preserving another activ
 
   const result = await handleSideBarStateChange(state, 'Explorer', false)
 
-  expect(getActiveViewIds(result.activityBarItems)).toEqual(['chat.voice'])
+  expect(getActiveViewIds(result.activityBarItems)).toStrictEqual(['chat.voice'])
   expect(result.selectedIndex).toBe(-1)
   expect(result.activityBarItems[0].flags & ActivityBarItemFlags.Selected).toBe(0)
   expect(result.activityBarItems[1].flags & ActivityBarItemFlags.Selected).toBe(ActivityBarItemFlags.Selected)
@@ -476,7 +476,7 @@ test('handleSideBarStateChange ignores a missing sidebar item and preserves anot
 
   const result = await handleSideBarStateChange(state, 'missing', true)
 
-  expect(getActiveViewIds(result.activityBarItems)).toEqual(['chat.voice'])
+  expect(getActiveViewIds(result.activityBarItems)).toStrictEqual(['chat.voice'])
   expect(result.selectedIndex).toBe(-1)
   expect(result.activityBarItems[0].flags & ActivityBarItemFlags.Selected).toBe(ActivityBarItemFlags.Selected)
 })
@@ -519,12 +519,12 @@ test('handleSideBarStateChange enables and selects the on-demand References item
 
   const result = await handleSideBarStateChange(state, 'References', true)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(result.selectedIndex).toBe(1)
   expect(result.currentViewletId).toBe('References')
   expect(result.activityBarItems[1].flags & ActivityBarItemFlags.Enabled).toBe(ActivityBarItemFlags.Enabled)
   expect(result.activityBarItems[1].flags & ActivityBarItemFlags.Selected).toBe(ActivityBarItemFlags.Selected)
-  expect(result.filteredItems.map((item) => item.id)).toEqual(['Explorer', 'References'])
+  expect(result.filteredItems.map((item) => item.id)).toStrictEqual(['Explorer', 'References'])
 })
 
 test('handleSideBarStateChange keeps References enabled after switching away', async () => {
@@ -566,11 +566,11 @@ test('handleSideBarStateChange keeps References enabled after switching away', a
   const referencesState = await handleSideBarStateChange(state, 'References', true)
   const result = await handleSideBarStateChange(referencesState, 'Explorer', true)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(result.selectedIndex).toBe(0)
   expect(result.activityBarItems[1].flags & ActivityBarItemFlags.Enabled).toBe(ActivityBarItemFlags.Enabled)
   expect(result.activityBarItems[1].flags & ActivityBarItemFlags.Selected).toBe(0)
-  expect(result.filteredItems.map((item) => item.id)).toEqual(['Explorer', 'References'])
+  expect(result.filteredItems.map((item) => item.id)).toStrictEqual(['Explorer', 'References'])
 })
 
 test('handleSideBarStateChange does not automatically re-enable other hidden items', async () => {
@@ -597,7 +597,7 @@ test('handleSideBarStateChange does not automatically re-enable other hidden ite
 
   const result = await handleSideBarStateChange(state, 'Search', true)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(result.activityBarItems[0].flags & ActivityBarItemFlags.Enabled).toBe(0)
-  expect(result.filteredItems).toEqual([])
+  expect(result.filteredItems).toStrictEqual([])
 })

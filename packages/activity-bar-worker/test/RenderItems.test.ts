@@ -230,7 +230,7 @@ test('renderItems returns empty DOM when initial is true', () => {
 
   expect(result[0]).toBe(ViewletCommand.SetDom2)
   expect(result[1]).toBe(666)
-  expect(result[2]).toEqual([])
+  expect(result[2]).toStrictEqual([])
 })
 
 test('renderItems applies the focus outline to the focused item', () => {

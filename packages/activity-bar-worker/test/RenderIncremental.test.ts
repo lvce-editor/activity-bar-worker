@@ -12,7 +12,7 @@ test('renderIncremental returns no commands when the rendered items are unchange
     initial: false,
   }
 
-  expect(renderIncremental(state, state)).toEqual([])
+  expect(renderIncremental(state, state)).toStrictEqual([])
 })
 
 test('renderIncremental returns patches when the rendered item ids change', () => {
@@ -44,7 +44,7 @@ test('renderIncremental returns patches when the rendered item ids change', () =
 
   expect(result[0]).toBe(ViewletCommand.SetPatches)
   expect(result[1]).toBe(123)
-  expect(result[2]).not.toEqual([])
+  expect(result[2]).not.toStrictEqual([])
 })
 
 test('renderIncremental returns patches when item properties change', () => {
@@ -81,5 +81,5 @@ test('renderIncremental returns patches when item properties change', () => {
 
   expect(result[0]).toBe(ViewletCommand.SetPatches)
   expect(result[1]).toBe(123)
-  expect(result[2]).not.toEqual([])
+  expect(result[2]).not.toStrictEqual([])
 })

@@ -149,7 +149,7 @@ test('loadContent does not mark any item as selected when side bar is hidden', a
 
   const result: ActivityBarState = await loadContent(state)
 
-  expect(mockRpc.invocations).toEqual(expect.arrayContaining([['Layout.getSideBarVisible']]))
+  expect(mockRpc.invocations).toStrictEqual(expect.arrayContaining([['Layout.getSideBarVisible']]))
   expect(result.selectedIndex).toBe(-1)
   for (const item of result.activityBarItems) {
     expect(item.flags & ActivityBarItemFlags.Selected).toBeFalsy()
@@ -176,5 +176,5 @@ test('loadContent stores badge counts on activity bar items and preserves them w
   expect(sourceControlItem).toBeDefined()
   expect(sourceControlItem!.flags & ActivityBarItemFlags.Selected).toBeTruthy()
   expect(filteredSourceControlItem?.badgeText).toBe('9')
-  expect(mockRpc.invocations).toEqual(expect.arrayContaining([['Layout.getBadgeCounts'], ['Layout.toggleSideBarView', 'Source Control']]))
+  expect(mockRpc.invocations).toStrictEqual(expect.arrayContaining([['Layout.getBadgeCounts'], ['Layout.toggleSideBarView', 'Source Control']]))
 })

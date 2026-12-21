@@ -11,6 +11,6 @@ test('getAccountEnabled returns the default value for a non-boolean preference',
 
   const result = await getAccountEnabled(false)
 
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'activityBar.accountEnabled']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'activityBar.accountEnabled']])
   expect(result).toBe(false)
 })

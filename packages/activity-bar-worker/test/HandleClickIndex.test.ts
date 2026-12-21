@@ -94,7 +94,7 @@ test('handleClickIndex handles Settings viewlet click', async () => {
   const result = await handleClickIndex(state, MouseEventType.LeftClick, 0, 10, 20)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 10, 20, { menuId: MenuEntryId.Settings }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 10, 20, { menuId: MenuEntryId.Settings }]])
 })
 
 test('handleClickIndex clears activity bar focus for a valid left click', async () => {
@@ -127,7 +127,7 @@ test('handleClickIndex clears activity bar focus for a valid left click', async 
   const result = await handleClickIndex(state, MouseEventType.LeftClick, 0, 10, 20)
 
   expect(result.focused).toBe(false)
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 10, 20, { menuId: MenuEntryId.Settings }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 10, 20, { menuId: MenuEntryId.Settings }]])
 })
 
 test('handleClickIndex handles Additional Views viewlet click', async () => {
@@ -159,7 +159,7 @@ test('handleClickIndex handles Additional Views viewlet click', async () => {
   const result = await handleClickIndex(state, MouseEventType.LeftClick, 0, 100, 200)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       0,
@@ -205,7 +205,7 @@ test('handleClickIndex handles other viewlet click when sidebar is hidden', asyn
   expect(result.currentViewletId).toBe('Explorer')
   expect(result.selectedIndex).toBe(0)
   expect(result.sideBarVisible).toBe(true)
-  expect(mockRpc.invocations).toEqual([['Layout.toggleSideBarView', 'Explorer']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.toggleSideBarView', 'Explorer']])
 })
 
 test('handleClickIndex handles other viewlet click when sidebar is visible and different viewlet selected', async () => {
@@ -240,7 +240,7 @@ test('handleClickIndex handles other viewlet click when sidebar is visible and d
   const expectedActivityBarItems = markSelected(items, 0)
   const expectedFilteredItems = getFilteredActivityBarItems(expectedActivityBarItems, 400, 48)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     activityBarItems: expectedActivityBarItems,
     currentViewletId: 'Explorer',
@@ -248,7 +248,7 @@ test('handleClickIndex handles other viewlet click when sidebar is visible and d
     selectedIndex: 0,
     sideBarVisible: true,
   })
-  expect(mockRpc.invocations).toEqual([['Layout.toggleSideBarView', 'Explorer']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.toggleSideBarView', 'Explorer']])
 })
 
 test('handleClickIndex handles other viewlet click when same viewlet is already selected', async () => {
@@ -283,7 +283,7 @@ test('handleClickIndex handles other viewlet click when same viewlet is already 
   const expectedActivityBarItems = markSelected(items, -1)
   const expectedFilteredItems = getFilteredActivityBarItems(expectedActivityBarItems, 400, 48)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     activityBarItems: expectedActivityBarItems,
     currentViewletId: 'Explorer',
@@ -291,7 +291,7 @@ test('handleClickIndex handles other viewlet click when same viewlet is already 
     selectedIndex: -1,
     sideBarVisible: false,
   })
-  expect(mockRpc.invocations).toEqual([['Layout.toggleSideBarView', 'Explorer']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.toggleSideBarView', 'Explorer']])
 })
 
 test('handleClickIndex handles different indices in items array', async () => {
@@ -351,5 +351,5 @@ test('handleClickIndex handles different indices in items array', async () => {
   const result = await handleClickIndex(state, MouseEventType.LeftClick, 1, 15, 25)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 15, 25, { menuId: MenuEntryId.Settings }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 15, 25, { menuId: MenuEntryId.Settings }]])
 })

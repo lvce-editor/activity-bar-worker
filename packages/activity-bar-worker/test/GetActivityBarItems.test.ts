@@ -73,7 +73,7 @@ test('GetActivityBarItems.getActivityBarItems should have unique IDs', () => {
   const state = CreateDefaultState.createDefaultState()
   const result = GetActivityBarItems.getActivityBarItems(state)
   const ids = result.map((item) => item.id)
-  expect(ids.filter((id, index) => ids.indexOf(id) !== index)).toEqual([])
+  expect(ids.filter((id, index) => ids.indexOf(id) !== index)).toStrictEqual([])
 })
 
 test('GetActivityBarItems.getActivityBarItems should have non-empty titles', () => {
@@ -90,7 +90,7 @@ test('GetActivityBarItems.getActivityBarItems includes References hidden by defa
   const result = GetActivityBarItems.getActivityBarItems(state)
 
   const referencesItem = result.find((item) => item.id === 'References')
-  expect(referencesItem).toEqual({
+  expect(referencesItem).toStrictEqual({
     badgeIcon: '',
     badgeText: '',
     customIconClass: '',

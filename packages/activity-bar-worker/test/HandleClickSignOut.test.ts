@@ -13,5 +13,5 @@ test('handleClickSignOut delegates to layout signOut and returns the same state'
   const result = await handleClickSignOut(state)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['Layout.signOut']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.signOut']])
 })

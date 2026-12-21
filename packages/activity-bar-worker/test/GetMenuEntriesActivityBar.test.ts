@@ -50,14 +50,14 @@ test('getMenuEntriesActivityBar returns menu entries with items, separator, move
   const result: readonly MenuEntry[] = getMenuEntriesActivityBar(state)
 
   expect(result.length).toBe(5)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     args: ['item1'],
     command: 'ActivityBar.toggleActivityBarItem',
     flags: MenuItemFlags.Unchecked,
     id: 'toggle-item1',
     label: 'Item 1',
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     args: ['item2'],
     command: 'ActivityBar.toggleActivityBarItem',
     flags: MenuItemFlags.Checked,
@@ -65,13 +65,13 @@ test('getMenuEntriesActivityBar returns menu entries with items, separator, move
     label: 'Item 2',
   })
   expect(result[2]).toBe(MenuEntrySeparator.menuEntrySeparator)
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     command: 'Layout.moveSideBarRight',
     flags: MenuItemFlags.None,
     id: 'moveSideBarRight',
     label: ActivityBarStrings.moveSideBarRight(),
   })
-  expect(result[4]).toEqual({
+  expect(result[4]).toStrictEqual({
     command: 'Layout.hideActivityBar',
     flags: MenuItemFlags.None,
     id: 'hideActivityBar',
@@ -186,7 +186,7 @@ test('getMenuEntriesActivityBar omits view toggles in AI-native layout', () => {
 
   const result = getMenuEntriesActivityBar(state)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       args: ['Account'],
       command: 'ActivityBar.toggleActivityBarItem',
@@ -227,7 +227,7 @@ test('getMenuEntriesActivityBar omits leading separator when AI-native layout ha
 
   const result = getMenuEntriesActivityBar(state)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       command: 'Layout.moveSideBarRight',
       flags: MenuItemFlags.None,
@@ -297,7 +297,7 @@ test('getMenuEntriesActivityBar inserts a separator before bottom utility items'
 
   const result: readonly MenuEntry[] = getMenuEntriesActivityBar(state)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       args: ['item1'],
       command: 'ActivityBar.toggleActivityBarItem',
@@ -347,13 +347,13 @@ test('getMenuEntriesActivityBar handles empty items array', () => {
 
   expect(result.length).toBe(3)
   expect(result[0]).toBe(MenuEntrySeparator.menuEntrySeparator)
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     command: 'Layout.moveSideBarRight',
     flags: MenuItemFlags.None,
     id: 'moveSideBarRight',
     label: ActivityBarStrings.moveSideBarRight(),
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     command: 'Layout.hideActivityBar',
     flags: MenuItemFlags.None,
     id: 'hideActivityBar',
@@ -388,7 +388,7 @@ test('getMenuEntriesActivityBar uses correct move side bar entry for Right locat
   const result: readonly MenuEntry[] = getMenuEntriesActivityBar(state)
 
   expect(result.length).toBe(4)
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     command: 'Layout.moveSideBarLeft',
     flags: MenuItemFlags.None,
     id: 'moveSideBarLeft',

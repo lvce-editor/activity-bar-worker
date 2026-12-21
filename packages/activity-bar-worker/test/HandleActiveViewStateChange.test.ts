@@ -45,7 +45,7 @@ test('handleActiveViewStateChange activates an additional view', () => {
   const result = handleActiveViewStateChange(state, 'chat.voice', true)
 
   expect(result.activityBarItems.every((item) => item.flags & ActivityBarItemFlags.Selected)).toBe(true)
-  expect(result.filteredItems).toEqual(result.activityBarItems)
+  expect(result.filteredItems).toStrictEqual(result.activityBarItems)
 })
 
 test('handleActiveViewStateChange deactivates one view and preserves another', () => {
@@ -69,5 +69,5 @@ test('handleActiveViewStateChange is idempotent when a visible view is already a
 
   const result = handleActiveViewStateChange(state, 'Explorer', true)
 
-  expect(result.activityBarItems.filter((item) => item.flags & ActivityBarItemFlags.Selected).map((item) => item.id)).toEqual(['Explorer'])
+  expect(result.activityBarItems.filter((item) => item.flags & ActivityBarItemFlags.Selected).map((item) => item.id)).toStrictEqual(['Explorer'])
 })

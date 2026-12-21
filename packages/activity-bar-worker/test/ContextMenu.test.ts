@@ -12,7 +12,7 @@ test('ContextMenu.show2 calls RendererWorker.showContextMenu2 with correct param
     menuId: MenuEntryId.ActivityBar,
   })
 
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 1, MenuEntryId.ActivityBar, 100, 200, { menuId: MenuEntryId.ActivityBar }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 1, MenuEntryId.ActivityBar, 100, 200, { menuId: MenuEntryId.ActivityBar }]])
 })
 
 test('ContextMenu.show2 forwards other menu entry ids', async () => {
@@ -24,7 +24,7 @@ test('ContextMenu.show2 forwards other menu entry ids', async () => {
     menuId: MenuEntryId.Settings,
   })
 
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 50, 75, { menuId: MenuEntryId.Settings }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 0, MenuEntryId.Settings, 50, 75, { menuId: MenuEntryId.Settings }]])
 })
 
 test('ContextMenu.show2 forwards context menu props', async () => {
@@ -37,7 +37,7 @@ test('ContextMenu.show2 forwards context menu props', async () => {
     viewletId: 'Extensions',
   })
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       5,
@@ -58,7 +58,7 @@ test('ContextMenu.show2 handles different coordinates', async () => {
     menuId: MenuEntryId.ActivityBar,
   })
 
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 3, MenuEntryId.ActivityBar, 500, 1000, { menuId: MenuEntryId.ActivityBar }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 3, MenuEntryId.ActivityBar, 500, 1000, { menuId: MenuEntryId.ActivityBar }]])
 })
 
 test('ContextMenu.show2 supports additional views menus', async () => {
@@ -71,7 +71,7 @@ test('ContextMenu.show2 supports additional views menus', async () => {
     viewletId: 'Search',
   })
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       8,
@@ -95,7 +95,7 @@ test('ContextMenu.show2 can be called multiple times', async () => {
     menuId: MenuEntryId.Settings,
   })
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ContextMenu.show2', 2, MenuEntryId.ActivityBar, 10, 20, { menuId: MenuEntryId.ActivityBar }],
     ['ContextMenu.show2', 2, MenuEntryId.Settings, 30, 40, { menuId: MenuEntryId.Settings }],
   ])

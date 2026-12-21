@@ -17,7 +17,7 @@ test('shows an insertion indicator for a valid target', () => {
     itemHeight: 48,
   }
 
-  expect(handleDragOver(state, 100).dropIndicator).toEqual({
+  expect(handleDragOver(state, 100).dropIndicator).toStrictEqual({
     id: 'Source Control',
     position: DropIndicatorPosition.Before as DropIndicatorPosition.Position,
   })

@@ -23,14 +23,14 @@ test('getContributedViews excludes document preview views', async () => {
     },
   })
 
-  await expect(getContributedViews(7)).resolves.toEqual([
+  await expect(getContributedViews(7)).resolves.toStrictEqual([
     {
       icon: 'symbol-beaker',
       id: 'sample.views.testing',
       title: 'Testing',
     },
   ])
-  expect(mockRpc.invocations).toEqual([['Extensions.getViews', '', 7]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getViews', '', 7]])
 })
 
 test('getContributedViews handles invalid results', async () => {
@@ -40,6 +40,6 @@ test('getContributedViews handles invalid results', async () => {
     },
   })
 
-  await expect(getContributedViews(0)).resolves.toEqual([])
-  expect(mockRpc.invocations).toEqual([['Extensions.getViews', '', 0]])
+  await expect(getContributedViews(0)).resolves.toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getViews', '', 0]])
 })

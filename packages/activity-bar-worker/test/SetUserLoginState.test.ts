@@ -31,7 +31,7 @@ test('setUserLoginState preserves other activity bar state properties', () => {
 
   const result = setUserLoginState(state, 'logging out', undefined, 'Custom Product')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     productName: 'Custom Product',
     userLoginProvider: 'Custom Product',

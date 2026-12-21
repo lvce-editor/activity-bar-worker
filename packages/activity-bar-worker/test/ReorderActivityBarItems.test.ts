@@ -9,7 +9,7 @@ const item = (id: string, flags = ActivityBarItemFlags.Tab): ActivityBarItem => 
 test('reorders an item before another item', () => {
   const items = [item('Explorer'), item('Search'), item('SourceControl')]
 
-  expect(reorderActivityBarItems(items, 'SourceControl', 'Explorer', DropIndicatorPosition.Before).map((entry) => entry.id)).toEqual([
+  expect(reorderActivityBarItems(items, 'SourceControl', 'Explorer', DropIndicatorPosition.Before).map((entry) => entry.id)).toStrictEqual([
     'SourceControl',
     'Explorer',
     'Search',
@@ -19,7 +19,7 @@ test('reorders an item before another item', () => {
 test('reorders an item after another item', () => {
   const items = [item('Explorer'), item('Search'), item('SourceControl')]
 
-  expect(reorderActivityBarItems(items, 'Explorer', 'SourceControl', DropIndicatorPosition.After).map((entry) => entry.id)).toEqual([
+  expect(reorderActivityBarItems(items, 'Explorer', 'SourceControl', DropIndicatorPosition.After).map((entry) => entry.id)).toStrictEqual([
     'Search',
     'SourceControl',
     'Explorer',

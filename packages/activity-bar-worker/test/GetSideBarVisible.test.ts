@@ -11,7 +11,7 @@ test('getSideBarVisible returns value from Layout.getSideBarVisible', async () =
 
   const result = await getSideBarVisible()
 
-  expect(mockRpc.invocations).toEqual([['Layout.getSideBarVisible']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getSideBarVisible']])
   expect(result).toBe(false)
 })
 
@@ -24,6 +24,6 @@ test('getSideBarVisible returns true as fallback when invoke fails', async () =>
 
   const result = await getSideBarVisible()
 
-  expect(mockRpc.invocations).toEqual([['Layout.getSideBarVisible']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getSideBarVisible']])
   expect(result).toBe(true)
 })

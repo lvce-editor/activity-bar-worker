@@ -8,7 +8,7 @@ import { ACCOUNT_MENU_ID } from '../src/parts/HandleClickAccount/HandleClickAcco
 test('getMenuEntryIds returns correct array of menu entry IDs', () => {
   const result: readonly number[] = getMenuEntryIds()
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     MenuEntryId.ActivityBar,
     MenuEntryId.ActivityBarAdditionalViews,
     MenuEntryId.Settings,

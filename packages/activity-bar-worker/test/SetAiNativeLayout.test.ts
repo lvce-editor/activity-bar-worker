@@ -62,11 +62,11 @@ test('setAiNativeLayout filters ordinary and contributed views, then restores th
   const { activityBarItems } = state
 
   const aiNative = setAiNativeLayout(state, true)
-  expect(aiNative.filteredItems.map((item) => item.id)).toEqual(['Account', 'Settings'])
+  expect(aiNative.filteredItems.map((item) => item.id)).toStrictEqual(['Account', 'Settings'])
   expect(aiNative.iconSignature).toBe('')
   expect(aiNative.activityBarItems).toBe(activityBarItems)
 
   const ide = setAiNativeLayout(aiNative, false)
-  expect(ide.filteredItems.map((item) => item.id)).toEqual(['Explorer', 'Chat', 'Account', 'Settings'])
+  expect(ide.filteredItems.map((item) => item.id)).toStrictEqual(['Explorer', 'Chat', 'Account', 'Settings'])
   expect(ide.iconSignature).toBe('MaskIconCustomChat\nhttps://example.com/chat.svg')
 })

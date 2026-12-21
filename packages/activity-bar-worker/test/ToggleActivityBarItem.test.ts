@@ -332,11 +332,11 @@ test('toggleActivityBarItem keeps Settings at the bottom when Account visibility
 
   const hidden = await toggleActivityBarItem(state, 'Account')
   const hiddenSettings = hidden.activityBarItems.find((item) => item.id === 'Settings')!
-  expect(hidden.filteredItems.map((item) => item.id)).toEqual(['Settings'])
+  expect(hidden.filteredItems.map((item) => item.id)).toStrictEqual(['Settings'])
   expect(hiddenSettings.flags & ActivityBarItemFlags.MarginTop).toBe(ActivityBarItemFlags.MarginTop)
 
   const restored = await toggleActivityBarItem(hidden, 'Account')
   const restoredSettings = restored.activityBarItems.find((item) => item.id === 'Settings')!
-  expect(restored.filteredItems.map((item) => item.id)).toEqual(['Account', 'Settings'])
+  expect(restored.filteredItems.map((item) => item.id)).toStrictEqual(['Account', 'Settings'])
   expect(restoredSettings.flags & ActivityBarItemFlags.MarginTop).toBe(0)
 })

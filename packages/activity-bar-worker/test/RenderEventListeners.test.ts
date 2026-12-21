@@ -12,7 +12,7 @@ test('renderEventListeners includes target name for mouse down', () => {
   const listeners = renderEventListeners()
   const mouseDownListener = listeners.find((listener) => listener.name === DomEventListenerFunctions.HandleMouseDown)
 
-  expect(mouseDownListener?.params).toEqual([
+  expect(mouseDownListener?.params).toStrictEqual([
     'handleClick',
     EventExpression.Button,
     EventExpression.ClientX,
@@ -24,7 +24,7 @@ test('renderEventListeners includes target name for mouse down', () => {
 test('renderEventListeners includes target name for context menu', () => {
   const listeners = renderEventListeners()
   const contextMenuListener = listeners.find((listener) => listener.name === DomEventListenerFunctions.HandleContextMenu)
-  expect(contextMenuListener?.params).toEqual([
+  expect(contextMenuListener?.params).toStrictEqual([
     'handleContextMenu',
     EventExpression.Button,
     EventExpression.ClientX,

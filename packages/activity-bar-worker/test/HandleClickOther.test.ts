@@ -21,8 +21,8 @@ test('handleClickOther toggles sidebar view when sidebar is visible and currentV
 
   const result: ActivityBarState = await handleClickOther(state, 'test-viewlet')
 
-  expect(mockRpc.invocations).toEqual([['Layout.toggleSideBarView', 'test-viewlet']])
-  expect(result).toEqual({
+  expect(mockRpc.invocations).toStrictEqual([['Layout.toggleSideBarView', 'test-viewlet']])
+  expect(result).toStrictEqual({
     ...state,
     activityBarItems: [],
     currentViewletId: 'test-viewlet',
@@ -44,8 +44,8 @@ test('handleClickOther toggles sidebar view when sidebar is visible and currentV
 
   const result: ActivityBarState = await handleClickOther(state, 'new-viewlet')
 
-  expect(mockRpc.invocations).toEqual([['Layout.toggleSideBarView', 'new-viewlet']])
-  expect(result).toEqual({
+  expect(mockRpc.invocations).toStrictEqual([['Layout.toggleSideBarView', 'new-viewlet']])
+  expect(result).toStrictEqual({
     ...state,
     activityBarItems: [],
     currentViewletId: 'new-viewlet',
@@ -87,8 +87,8 @@ test.each([0, 2])('handleClickOther opens location %i in the sidebar when it is 
   const expectedActivityBarItems = markSelected(activityBarItems, 0)
   const expectedFilteredItems = getFilteredActivityBarItems(expectedActivityBarItems, 400, 48)
 
-  expect(mockRpc.invocations).toEqual([['Layout.toggleSideBarView', 'new-viewlet']])
-  expect(result).toEqual({
+  expect(mockRpc.invocations).toStrictEqual([['Layout.toggleSideBarView', 'new-viewlet']])
+  expect(result).toStrictEqual({
     ...state,
     activityBarItems: expectedActivityBarItems,
     currentViewletId: 'new-viewlet',
@@ -133,8 +133,8 @@ test('handleClickOther preserves state properties', async () => {
   const expectedActivityBarItems = markSelected(activityBarItems, 0)
   const expectedFilteredItems = getFilteredActivityBarItems(expectedActivityBarItems, 400, 48)
 
-  expect(mockRpc.invocations).toEqual([['Layout.toggleSideBarView', 'new-viewlet']])
-  expect(result).toEqual({
+  expect(mockRpc.invocations).toStrictEqual([['Layout.toggleSideBarView', 'new-viewlet']])
+  expect(result).toStrictEqual({
     ...state,
     activityBarItems: expectedActivityBarItems,
     currentViewletId: 'new-viewlet',
@@ -156,8 +156,8 @@ test('handleClickOther handles empty currentViewletId', async () => {
 
   const result: ActivityBarState = await handleClickOther(state, '')
 
-  expect(mockRpc.invocations).toEqual([['Layout.toggleSideBarView', '']])
-  expect(result).toEqual({
+  expect(mockRpc.invocations).toStrictEqual([['Layout.toggleSideBarView', '']])
+  expect(result).toStrictEqual({
     ...state,
     activityBarItems: [],
     currentViewletId: '',
@@ -212,8 +212,8 @@ test('handleClickOther activates a preview-preferred view without replacing the 
 
   const result = await handleClickOther(state, 'chat.voice')
 
-  expect(mockRpc.invocations).toEqual([['Layout.toggleSideBarView', 'chat.voice']])
-  expect(getActiveViewIds(result.activityBarItems)).toEqual(['Explorer', 'chat.voice'])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.toggleSideBarView', 'chat.voice']])
+  expect(getActiveViewIds(result.activityBarItems)).toStrictEqual(['Explorer', 'chat.voice'])
   expect(result.currentViewletId).toBe('Explorer')
   expect(result.selectedIndex).toBe(0)
   expect(result.sideBarVisible).toBe(true)
@@ -265,7 +265,7 @@ test('handleClickOther deactivates a preview-preferred view without hiding the s
 
   const result = await handleClickOther(state, 'chat.voice')
 
-  expect(getActiveViewIds(result.activityBarItems)).toEqual(['Explorer'])
+  expect(getActiveViewIds(result.activityBarItems)).toStrictEqual(['Explorer'])
   expect(result.sideBarVisible).toBe(true)
   expect(result.activityBarItems[0].flags & ActivityBarItemFlags.Selected).toBe(ActivityBarItemFlags.Selected)
   expect(result.activityBarItems[1].flags & ActivityBarItemFlags.Selected).toBe(0)
