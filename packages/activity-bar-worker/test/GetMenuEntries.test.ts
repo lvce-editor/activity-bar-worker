@@ -138,7 +138,7 @@ test('getMenuEntries routes each layout to its extension command', () => {
   expect(entries).toStrictEqual([
     { args: ['chat2.showIdeLayout'], command: 'ExtensionHost.executeCommand', flags: MenuItemFlags.None, id: 'ideLayout', label: 'IDE' },
     { args: ['chat2.showAiNativeLayout'], command: 'ExtensionHost.executeCommand', flags: MenuItemFlags.None, id: 'chatLayout', label: 'Chat' },
-    { args: ['chat2.showBoardLayout'], command: 'ExtensionHost.executeCommand', flags: MenuItemFlags.None, id: 'boardLayout', label: 'Board' },
+    { args: ['boards.showBoardLayout'], command: 'ExtensionHost.executeCommand', flags: MenuItemFlags.None, id: 'boardLayout', label: 'Board' },
   ])
 })
 

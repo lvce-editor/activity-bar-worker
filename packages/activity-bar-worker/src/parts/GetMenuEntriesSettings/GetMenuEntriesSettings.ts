@@ -73,7 +73,7 @@ export const getMenuEntriesLayout = (): readonly MenuEntry[] => {
       label: ActivityBarStrings.chatLayout(),
     },
     {
-      args: ['chat2.showBoardLayout'],
+      args: ['boards.showBoardLayout'],
       command: 'ExtensionHost.executeCommand',
       flags: MenuItemFlags.None,
       id: 'boardLayout',
