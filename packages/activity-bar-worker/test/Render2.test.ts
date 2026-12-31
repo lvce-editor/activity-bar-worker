@@ -68,7 +68,7 @@ test('render2 updates registry states correctly', async () => {
 })
 
 test('render2 queues renderer commands and returns a lightweight commit marker', async () => {
-  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 17)
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[], _applyIfMounted: boolean) => 17)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const uid = 222
   const oldState: ActivityBarState = { ...createDefaultState(), uid }
@@ -77,12 +77,12 @@ test('render2 queues renderer commands and returns a lightweight commit marker',
 
   const result = await Render2.render2(uid, [DiffType.RenderItems])
 
-  expect(queueCommands).toHaveBeenCalledWith(uid, [['Viewlet.setDom2', uid, []]])
+  expect(queueCommands).toHaveBeenCalledWith(uid, [['Viewlet.setDom2', uid, []]], false)
   expect(result).toStrictEqual([['Viewlet.commitPending', uid, 17]])
 })
 
 test('render2 leaves focus context management with the renderer worker', async () => {
-  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 23)
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[], _applyIfMounted: boolean) => 23)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const uid = 333
   const oldState: ActivityBarState = { ...createDefaultState(), uid }
@@ -91,7 +91,7 @@ test('render2 leaves focus context management with the renderer worker', async (
 
   const result = await Render2.render2(uid, [DiffType.RenderFocusContext])
 
-  expect(queueCommands).toHaveBeenCalledWith(uid, [['Viewlet.focusSelector', uid, '#ActivityBar']])
+  expect(queueCommands).toHaveBeenCalledWith(uid, [['Viewlet.focusSelector', uid, '#ActivityBar']], false)
   expect(result).toStrictEqual([
     ['Viewlet.setFocusContext', uid, WhenExpression.FocusActivityBar],
     ['Viewlet.commitPending', uid, 23],
@@ -99,7 +99,7 @@ test('render2 leaves focus context management with the renderer worker', async (
 })
 
 test('render2 renders state changes that happened after diff2 was computed', async () => {
-  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 31)
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[], _applyIfMounted: boolean) => 31)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const uid = 555
   const state: ActivityBarState = { ...createDefaultState(), uid }
@@ -110,7 +110,7 @@ test('render2 renders state changes that happened after diff2 was computed', asy
   const result = await Render2.render2(uid, staleDiffResult)
 
   expect(staleDiffResult).toStrictEqual([])
-  expect(queueCommands).toHaveBeenCalledWith(uid, [['Viewlet.focusSelector', uid, '#ActivityBar']])
+  expect(queueCommands).toHaveBeenCalledWith(uid, [['Viewlet.focusSelector', uid, '#ActivityBar']], false)
   expect(result).toStrictEqual([
     ['Viewlet.setFocusContext', uid, WhenExpression.FocusActivityBar],
     ['Viewlet.commitPending', uid, 31],
@@ -119,7 +119,7 @@ test('render2 renders state changes that happened after diff2 was computed', asy
 })
 
 test('render2 skips queueCommands when there are no renderer commands', async () => {
-  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 29)
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[], _applyIfMounted: boolean) => 29)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const uid = 444
   const state: ActivityBarState = { ...createDefaultState(), uid }
@@ -129,4 +129,46 @@ test('render2 skips queueCommands when there are no renderer commands', async ()
 
   expect(queueCommands).not.toHaveBeenCalled()
   expect(result).toStrictEqual([])
+})
+
+test('render2 applies a content update of a mounted view directly', async () => {
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[], _applyIfMounted: boolean) => 0)
+  RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
+  const uid = 666
+  const oldState: ActivityBarState = { ...createDefaultState(), initial: false, uid }
+  const newState: ActivityBarState = { ...oldState, activityBarItems: [] }
+  ActivityBarStates.set(uid, oldState, newState)
+
+  const result = await Render2.render2(uid, [DiffType.RenderItems])
+
+  expect(queueCommands).toHaveBeenCalledWith(uid, expect.any(Array), true)
+  expect(result).toStrictEqual([])
+})
+
+test('render2 commits when a content update is not applied immediately', async () => {
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[], _applyIfMounted: boolean) => 37)
+  RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
+  const uid = 777
+  const oldState: ActivityBarState = { ...createDefaultState(), initial: false, uid }
+  const newState: ActivityBarState = { ...oldState, activityBarItems: [] }
+  ActivityBarStates.set(uid, oldState, newState)
+
+  const result = await Render2.render2(uid, [DiffType.RenderItems])
+
+  expect(queueCommands).toHaveBeenCalledWith(uid, expect.any(Array), true)
+  expect(result).toStrictEqual([['Viewlet.commitPending', uid, 37]])
+})
+
+test('render2 commits the first render of a view even when it is mounted', async () => {
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[], _applyIfMounted: boolean) => 41)
+  RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
+  const uid = 888
+  const oldState: ActivityBarState = { ...createDefaultState(), initial: true, uid }
+  const newState: ActivityBarState = { ...oldState, activityBarItems: [], initial: false }
+  ActivityBarStates.set(uid, oldState, newState)
+
+  const result = await Render2.render2(uid, [DiffType.RenderItems])
+
+  expect(queueCommands).toHaveBeenCalledWith(uid, expect.any(Array), false)
+  expect(result).toStrictEqual([['Viewlet.commitPending', uid, 41]])
 })
