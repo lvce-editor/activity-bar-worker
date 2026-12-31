@@ -4,13 +4,20 @@ import * as ActivityBarStates from '../ActivityBarStates/ActivityBarStates.ts'
 import * as ApplyRender from '../ApplyRender/ApplyRender.ts'
 import * as Diff2 from '../Diff2/Diff2.ts'
 
-const renderDirect = async (uid: number, commands: readonly any[]): Promise<readonly any[]> => {
+// Focus depends on what renderer worker does with other views, so it is applied when renderer worker commits it.
+const isFocusCommand = (command: readonly any[]): boolean => String(command[0]).toLowerCase().includes('focus')
+
+const renderDirect = async (uid: number, commands: readonly any[], applyIfMounted: boolean): Promise<readonly any[]> => {
   const rendererWorkerCommands = commands.filter((command) => command[0] === ViewletCommand.SetFocusContext)
   const rendererProcessCommands = commands.filter((command) => command[0] !== ViewletCommand.SetFocusContext)
   if (rendererProcessCommands.length === 0) {
     return rendererWorkerCommands
   }
-  const transactionId = await RendererProcess.invoke('Viewlet.queueCommands', uid, rendererProcessCommands)
+  const transactionId = await RendererProcess.invoke('Viewlet.queueCommands', uid, rendererProcessCommands, applyIfMounted)
+  if (transactionId === 0) {
+    // Already applied, or applied together with an earlier batch that is waiting for its commit.
+    return rendererWorkerCommands
+  }
   return [...rendererWorkerCommands, ['Viewlet.commitPending', uid, transactionId]]
 }
 
@@ -25,5 +32,8 @@ export const render2 = (uid: number, diffResult: readonly number[]): readonly an
   if (!RendererProcess.isConnected()) {
     return commands
   }
-  return renderDirect(uid, commands)
+  // The first render creates the DOM of the view, so it is always committed. Later updates only
+  // change the content of the mounted view, unless they also change focus.
+  const applyIfMounted = !oldState.initial && !commands.some(isFocusCommand)
+  return renderDirect(uid, commands, applyIfMounted)
 }
