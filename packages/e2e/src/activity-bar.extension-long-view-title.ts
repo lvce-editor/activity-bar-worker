@@ -6,7 +6,7 @@ export const name = 'activity-bar.extension-long-view-title'
 export const skip = 1
 
 export const test: Test = async ({ ActivityBar, expect, Extension, Locator }) => {
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample.activity-bar-long-view-title'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample.activity-bar-long-view-title'))
   await ActivityBar.handleExtensionsChanged()
   await ActivityBar.resize({
     height: 384,

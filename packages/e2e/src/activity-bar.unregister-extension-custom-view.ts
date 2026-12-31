@@ -9,7 +9,7 @@ export const test: Test = async ({ ActivityBar, Command, expect, Extension, Loca
   const extensionId = 'test.custom-view-icon-svg'
   const customView = Locator('.ActivityBarItem[title="Custom SVG Icon"]')
 
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample.custom-view-icon-svg'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample.custom-view-icon-svg'))
   await ActivityBar.handleExtensionsChanged()
 
   await expect(customView).toBeVisible()
