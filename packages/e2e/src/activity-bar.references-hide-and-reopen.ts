@@ -13,7 +13,7 @@ export const test: Test = async ({ ActivityBar, Command, Editor, expect, Extensi
     y: 0,
   })
   const url = import.meta.resolve('../fixtures/sample.reference-provider-basic')
-  await Extension.addWebExtension(url)
+  await using _extension = await Extension.addWebExtension(url)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.xyz`, 'const value = 1\n')
   await Main.openUri(`${tmpDir}/test.xyz`)

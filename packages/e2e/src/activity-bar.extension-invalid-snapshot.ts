@@ -6,7 +6,7 @@ export const name = 'activity-bar.extension-invalid-snapshot'
 export const skip = 1
 
 export const test: Test = async ({ ActivityBar, expect, Extension, Locator }) => {
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample.activity-bar-invalid-snapshot'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample.activity-bar-invalid-snapshot'))
   await ActivityBar.handleExtensionsChanged()
 
   const activityBar = Locator('.ActivityBar')

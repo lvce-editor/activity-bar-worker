@@ -14,7 +14,7 @@ export const test: Test = async ({ ActivityBar, Command, expect, Extension, Loca
   })
 
   const uri = import.meta.resolve('../fixtures/sample.activity-bar-many-views')
-  await Extension.addWebExtension(uri)
+  await using _extension = await Extension.addWebExtension(uri)
   await ActivityBar.handleExtensionsChanged()
 
   const activityBar = Locator('.ActivityBar')

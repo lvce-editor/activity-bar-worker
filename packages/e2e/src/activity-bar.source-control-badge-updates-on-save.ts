@@ -6,7 +6,7 @@ export const name = 'activity-bar.source-control-badge-updates-on-save'
 
 export const test: Test = async ({ ActivityBar, Command, Editor, expect, Extension, FileSystem, Locator, Main, SourceControl, Workspace }) => {
   const extensionUri = new URL('../fixtures/sample.source-control-save-badge', import.meta.url).href.replace(trailingSlashPattern, '')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   const tmpDir = await FileSystem.getTmpDir()
   const uri = `${tmpDir}/settings.json`
   await FileSystem.writeFile(uri, '{}')
@@ -14,7 +14,7 @@ export const test: Test = async ({ ActivityBar, Command, Editor, expect, Extensi
 
   await Extension.enableWorkspace('sample.source-control-save-badge')
   await ActivityBar.handleExtensionsChanged()
-  const activationResult = await Command.execute('ExtensionManagement.activateByEvent', 'onSourceControl:memfs', '', 0)
+  const activationResult = await Command.execute<{ readonly error?: Error }>('ExtensionManagement.activateByEvent', 'onSourceControl:memfs', '', 0)
   if (activationResult.error) {
     throw activationResult.error
   }
@@ -33,7 +33,7 @@ export const test: Test = async ({ ActivityBar, Command, Editor, expect, Extensi
   await Main.save()
 
   await expect(sourceControlBadge).toHaveCount(0)
-  const badgeCounts = await Command.execute('Layout.getBadgeCounts')
+  const badgeCounts = await Command.execute<Readonly<Record<string, number>>>('Layout.getBadgeCounts')
   if (badgeCounts['Source Control'] !== 0) {
     throw new Error(`Expected source control badge count to be 0, got ${badgeCounts['Source Control']}`)
   }
