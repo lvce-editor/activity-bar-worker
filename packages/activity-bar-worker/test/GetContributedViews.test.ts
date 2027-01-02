@@ -33,6 +33,37 @@ test('getContributedViews excludes document preview views', async () => {
   expect(mockRpc.invocations).toStrictEqual([['Extensions.getViews', '', 7]])
 })
 
+test('getContributedViews excludes views that only live in a custom layout', async () => {
+  using mockRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.getViews'() {
+      return [
+        {
+          icon: 'media/board.svg',
+          id: 'boards.views.board',
+          placement: 'customLayout',
+          title: 'Boards',
+        },
+        {
+          icon: 'symbol-beaker',
+          id: 'sample.views.testing',
+          placement: 'any',
+          title: 'Testing',
+        },
+      ]
+    },
+  })
+
+  await expect(getContributedViews(7)).resolves.toStrictEqual([
+    {
+      icon: 'symbol-beaker',
+      id: 'sample.views.testing',
+      placement: 'any',
+      title: 'Testing',
+    },
+  ])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getViews', '', 7]])
+})
+
 test('getContributedViews handles invalid results', async () => {
   using mockRpc = ExtensionManagementWorker.registerMockRpc({
     'Extensions.getViews'() {
